@@ -1,0 +1,86 @@
+name: Actualizar dashboard
+
+on:
+  schedule:
+    # Todos los lunes a las 7:00 a. m. de Colombia (12:00 UTC)
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fic/**", "actualizar.py", ".github/workflows/actualizar.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install -r requirements.txt
+
+      - name: Descargar datos y generar el dashboard
+        run: python actualizar.py
+
+      - name: Guardar el historial en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site
+          git diff --cached --quiet || git commit -m "Datos actualizados $(date -u +%Y-%m-%d)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Cerrar el aviso de falla si quedó abierto
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'actualizacion-fallida' });
+            for (const i of data) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: 'La actualización volvió a funcionar en ' + new Date().toISOString().slice(0,10) + '. Cierro este aviso.' });
+              await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            }
+
+      - name: Avisar si la actualización falló
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let detalle = 'No se generó un mensaje de error (falló un paso antes del script).';
+            try { detalle = fs.readFileSync('data/ultimo_error.txt', 'utf8').slice(0, 6000); } catch (e) {}
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              'La actualización semanal del dashboard **no se pudo completar**. El sitio sigue mostrando los datos de la última actualización exitosa.',
+              '', 'Causa más probable: la Superfinanciera (datos.gov.co) o Aval Fiduciaria cambiaron el formato de sus datos o de sus fichas técnicas.',
+              '', `Ejecución: ${run}`, '', '```', detalle, '```'
+            ].join('\n');
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'actualizacion-fallida' });
+            if (data.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: data[0].number, body });
+            } else {
+              await github.rest.issues.create({ ...context.repo, title: 'El dashboard no se pudo actualizar', body, labels: ['actualizacion-fallida'], assignees: [context.repo.owner] });
+            }

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondos de inversión colectiva del Grupo Aval</title>
+<meta name="claude:search" content="Dashboard de los fondos de inversión colectiva de Aval Fiduciaria en Colombia. Muestra la rentabilidad de cada fondo, su nivel de riesgo, los cambios de la última semana, el historial anual y la composición del portafolio. Gráficos interactivos con filtros por nivel de riesgo y un selector de fondo.">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root{
+    --ink:#1d2430; --ink2:#4a5566; --ink3:#7a8596; --line:#e6e9ef; --bg:#ffffff; --soft:#f6f7f9;
+    --c1:#0072B2; --c2:#E69F00; --c3:#CC79A7; --pos:#0072B2; --neg:#D55E00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  header h1{font-size:28px;font-weight:650;margin:0 0 4px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--ink2);font-size:15px}
+  .meta{margin-top:8px;font-size:13px;color:var(--ink3)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 8px}
+  .tile{background:var(--soft);border-radius:12px;padding:14px 16px}
+  .tile .k{font-size:12.5px;color:var(--ink2)}
+  .tile .v{font-size:26px;font-weight:650;margin-top:2px}
+  .tile .s{font-size:12.5px;color:var(--ink3)}
+  h2{font-size:20px;font-weight:620;margin:38px 0 2px}
+  .sub{color:var(--ink2);font-size:14px;margin:0 0 12px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;position:sticky;top:0;background:#fff;padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .chip .dot{width:10px;height:10px;border-radius:50%;border:1px solid #333}
+  .chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;background:#fff}
+  .card h3{margin:2px 4px 0;font-size:16px;font-weight:620}
+  .card .sub{margin:2px 4px 6px;font-size:13px}
+  select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #cfd5de;min-width:300px;max-width:100%}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{font-weight:600;color:var(--ink2);font-size:12.5px;cursor:pointer;user-select:none}
+  th:first-child,td:first-child{text-align:left}
+  td.n{font-variant-numeric:tabular-nums}
+  .up{color:#0b6b3a}.down{color:#b3261e}.flat{color:var(--ink3)}
+  .tag{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;border:1px solid #333;vertical-align:0}
+  .scroll{overflow-x:auto}
+  .note{font-size:12.5px;color:var(--ink3);margin-top:6px}
+  .fundhead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0 14px}
+  .kpis{display:flex;flex-wrap:wrap;gap:10px}
+  .kpi{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2)}
+  .kpi b{display:block;font-size:18px;color:var(--ink)}
+  footer{margin-top:44px;font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px}
+  footer p{margin:6px 0}
+  .empty{padding:30px;text-align:center;color:var(--ink3);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>¿Cómo van los fondos de inversión colectiva del Grupo Aval?</h1>
+    <p>Rentabilidad neta de comisiones, riesgo y composición del portafolio de los fondos que administra Aval Fiduciaria.</p>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="filters" id="filters"></div>
+
+  <h2>Rentabilidad del último año por fondo</h2>
+  <p class="sub">Efectiva anual de las últimas 52 semanas. El rombo marca el promedio anual de los últimos 3 años.</p>
+  <div class="card"><div id="g_rank"></div></div>
+
+  <h2>Rentabilidad frente a riesgo</h2>
+  <p class="sub">Cada punto es un fondo. Arriba y a la izquierda: más rentabilidad con menos sobresaltos.</p>
+  <div class="grid2">
+    <div class="card"><h3>Rentabilidad del último año según nivel de riesgo</h3><p class="sub">Cada punto es un fondo; la caja abarca la mitad central del grupo</p><div id="g_violin"></div></div>
+    <div class="card"><h3>Rentabilidad y volatilidad</h3><p class="sub">Volatilidad anualizada de la rentabilidad semanal · área del círculo: dinero administrado · líneas punteadas: límites entre niveles de riesgo</p><div id="g_scatter"></div></div>
+  </div>
+
+  <h2>Cambios de la última semana</h2>
+  <p class="sub" id="semana_sub"></p>
+  <div class="card scroll"><table id="t_semana"></table></div>
+
+  <h2>Detalle de un fondo</h2>
+  <div class="fundhead"><select id="sel"></select><div class="kpis" id="kpis"></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Rentabilidad de los últimos 12 meses, semana a semana</h3><p class="sub">Efectiva anual</p><div id="g_serie"></div></div>
+    <div class="card"><h3>Rentabilidad por año calendario</h3><p class="sub" id="anual_sub">Efectiva del año</p><div id="g_anual"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h3>Principales emisores</h3><p class="sub" id="emis_sub"></p><div id="g_emis"></div></div>
+    <div class="card"><h3>En qué invierte</h3><p class="sub" id="comp_sub"></p>
+      <div style="margin:0 4px 6px"><select id="dim" style="min-width:200px"></select></div>
+      <div id="g_comp"></div></div>
+  </div>
+
+  <h2>Historial anual de todos los fondos</h2>
+  <p class="sub">Rentabilidad efectiva de cada año calendario. El año en curso va hasta la fecha de corte.</p>
+  <div class="card scroll"><div id="g_heat"></div></div>
+
+  <footer>
+    <p><b>Fuentes.</b> Rentabilidad, valor del fondo e inversionistas: Superintendencia Financiera de Colombia, formato 523, publicado a diario en datos.gov.co (conjunto qhpu-8ixx). Composición del portafolio: fichas técnicas mensuales de Aval Fiduciaria (corte a fin de mes).</p>
+    <p><b>Cómo se calcula.</b> Para cada fondo se toma la participación con más inversionistas. La rentabilidad sale del valor de la unidad y ya descuenta comisiones. El nivel de riesgo se asigna por la volatilidad anualizada del último año (conservador menos de <span id="u1"></span>, moderado hasta <span id="u2"></span>, mayor riesgo por encima); no es el perfil de riesgo oficial del reglamento de cada fondo. No se incluyen fondos de capital privado ni fondos con menos de 40 semanas de historia.</p>
+    <p><b>Aviso.</b> Rentabilidades pasadas no garantizan rentabilidades futuras. Esta página resume información pública con fines informativos y no es una recomendación de inversión.</p>
+    <p id="gen"></p>
+  </footer>
+</div>
+
+<script>
+const D = /*__DATOS__*/null;
+const COL = {"Conservador":"#0072B2","Moderado":"#E69F00","Mayor riesgo":"#CC79A7"};
+const FILL = {"Conservador":"rgba(0,114,178,.55)","Moderado":"rgba(230,159,0,.55)","Mayor riesgo":"rgba(204,121,167,.6)"};
+const FONT = {family:'Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', size:13, color:'#1d2430'};
+const CFG = {displayModeBar:false, responsive:true, locale:'es'};
+const pct = (x,d=1)=> x==null? '–' : (x*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+const pp  = (x)=> x==null? '–' : ((x>0?'+':'')+(x*100).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' pp');
+const num = (x)=> x==null? '–' : Math.round(x).toLocaleString('es-CO');
+const money = (m)=> m==null? '–' : (m>=1e6? (m/1e6).toLocaleString('es-CO',{maximumFractionDigits:2})+' billones' : (m/1e3).toLocaleString('es-CO',{maximumFractionDigits:1})+' mil millones');
+const fecha = (s)=> new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+const base = (extra={})=> Object.assign({font:FONT, paper_bgcolor:'#fff', plot_bgcolor:'#fff', margin:{l:10,r:20,t:10,b:40}, hoverlabel:{bgcolor:'#fff',bordercolor:'#c9ced8',font:FONT}}, extra);
+const ax = (extra={})=> Object.assign({gridcolor:'#eef0f4', zerolinecolor:'#c9ced8', linecolor:'#c9ced8', ticks:'', automargin:true}, extra);
+
+let filtro = 'Todos';
+const vis = ()=> D.fondos.filter(f=> filtro==='Todos' || f.riesgo===filtro);
+
+document.getElementById('meta').textContent = `Datos al ${fecha(D.fecha)} · ${D.fondos.length} fondos · se actualiza cada semana`;
+document.getElementById('gen').textContent = `Página generada el ${D.generado} (hora de Colombia).`;
+document.getElementById('u1').textContent = pct(D.umbrales[0],0);
+document.getElementById('u2').textContent = pct(D.umbrales[1],0);
+
+function tiles(){
+  const t = document.getElementById('tiles'); t.innerHTML='';
+  const total = D.fondos.reduce((a,f)=>a+(f.valor||0),0);
+  const inv = D.fondos.reduce((a,f)=>a+(f.inv||0),0);
+  const add=(k,v,s)=>{t.insertAdjacentHTML('beforeend',`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`)};
+  add('Dinero administrado', money(total), `${num(inv)} inversionistas`);
+  for(const r of D.riesgos){
+    const fs = D.fondos.filter(f=>f.riesgo===r && f.r1!=null).sort((a,b)=>b.r1-a.r1);
+    if(!fs.length) continue;
+    add(`Mejor ${r.toLowerCase()} (12 meses)`, pct(fs[0].r1), fs[0].nombre);
+  }
+}
+
+function filters(){
+  const el = document.getElementById('filters'); el.innerHTML='';
+  for(const r of ['Todos',...D.riesgos]){
+    const n = r==='Todos'? D.fondos.length : D.fondos.filter(f=>f.riesgo===r).length;
+    const b = document.createElement('button'); b.className='chip'+(filtro===r?' on':'');
+    b.innerHTML = (r==='Todos'?'':`<span class="dot" style="background:${COL[r]}"></span>`)+`${r} (${n})`;
+    b.onclick=()=>{filtro=r; render();}; el.appendChild(b);
+  }
+}
+
+function rank(){
+  const fs = vis().filter(f=>f.r1!=null).sort((a,b)=>a.r1-b.r1);
+  const y = fs.map(f=>f.nombre);
+  const h = Math.max(260, 24*fs.length+70);
+  const stems = {type:'scatter', mode:'lines', hoverinfo:'skip', showlegend:false,
+    x: fs.flatMap(f=>[0,f.r1,null]), y: fs.flatMap(f=>[f.nombre,f.nombre,null]), line:{color:'#c9ced8',width:2}};
+  const pts = {type:'scatter', mode:'markers+text', showlegend:false, x:fs.map(f=>f.r1), y,
+    marker:{size:13,color:fs.map(f=>FILL[f.riesgo]),line:{color:'#1d2430',width:1}},
+    text:fs.map(f=>pct(f.r1)), textposition:fs.map(f=>f.r1<0?'middle left':'middle right'), textfont:{size:12,color:'#4a5566'},
+    customdata:fs.map(f=>[f.riesgo,pct(f.r3),pct(f.vol)]),
+    hovertemplate:'<b>%{y}</b><br>Último año: %{x:.2%}<br>3 años (prom. anual): %{customdata[1]}<br>%{customdata[0]} · volatilidad %{customdata[2]}<extra></extra>'};
+  const r3 = fs.filter(f=>f.r3!=null);
+  const dia = {type:'scatter', mode:'markers', showlegend:false, x:r3.map(f=>f.r3), y:r3.map(f=>f.nombre),
+    marker:{symbol:'diamond-open',size:9,color:'#1d2430',line:{width:1.5}}, hovertemplate:'%{y}<br>3 años: %{x:.2%}<extra></extra>'};
+  const xs = fs.flatMap(f=>[f.r1,f.r3||0]);
+  Plotly.react('g_rank',[stems,pts,dia], base({height:h, margin:{l:10,r:60,t:6,b:36},
+    xaxis:ax({tickformat:'.0%', range:[Math.min(0,...xs)-0.035, Math.max(...xs)+0.035], title:{text:'Rentabilidad efectiva anual',font:{size:12,color:'#4a5566'}}}),
+    yaxis:ax({gridcolor:'rgba(0,0,0,0)', tickfont:{size:12.5}})}), CFG);
+}
+
+function violin(){
+  const tr=[];
+  for(const r of D.riesgos){
+    const fs = D.fondos.filter(f=>f.riesgo===r && f.r1!=null);
+    if(!fs.length) continue;
+    const act = filtro==='Todos'||filtro===r;
+    const pocos = fs.length < 10;
+    if(pocos){
+      tr.push({type:'box', x:fs.map(()=>r), y:fs.map(f=>f.r1), name:r, showlegend:false,
+        boxpoints:'all', pointpos:0, jitter:0.35, width:0.12, fillcolor:'rgba(255,255,255,0)',
+        line:{color:'#1d2430',width:1}, whiskerwidth:0.4,
+        marker:{size:10, color: act? FILL[r]:'rgba(180,180,180,.5)', line:{color:'#1d2430',width:act?0.8:0.3}},
+        text:fs.map(f=>f.nombre), hoveron:'points', hovertemplate:'<b>%{text}</b><br>%{y:.2%}<extra></extra>'});
+      continue;
+    }
+    tr.push({type:'violin', x:fs.map(()=>r), y:fs.map(f=>f.r1), name:r, showlegend:false,
+      points:'all', pointpos:0, jitter:0.35, spanmode:'hard',
+      fillcolor: act? FILL[r].replace('.55','.25').replace('.6','.28') : 'rgba(200,200,200,.15)',
+      line:{color: act? COL[r]:'#c9ced8', width:1.2},
+      marker:{size:9, color: act? FILL[r]:'rgba(180,180,180,.5)', line:{color:'#1d2430',width:act?0.8:0.3}},
+      box:{visible:true, width:0.08, fillcolor:'#fff', line:{color:'#1d2430',width:1}}, meanline:{visible:false},
+      text:fs.map(f=>f.nombre), hoveron:'points', hovertemplate:'<b>%{text}</b><br>%{y:.2%}<extra></extra>'});
+  }
+  const ann = D.riesgos.map(r=>({x:r, y:1.02, yref:'paper', showarrow:false, text:`n = ${D.fondos.filter(f=>f.riesgo===r&&f.r1!=null).length} fondos`, font:{size:11.5,color:'#7a8596'}}));
+  Plotly.react('g_violin', tr, base({height:400, margin:{l:10,r:10,t:26,b:30}, annotations:ann,
+    xaxis:ax({gridcolor:'rgba(0,0,0,0)'}), yaxis:ax({tickformat:'.0%', title:{text:'Rentabilidad último año',font:{size:12,color:'#4a5566'}}})}), CFG);
+}
+
+function scatter(){
+  const fs = vis().filter(f=>f.r1!=null && f.vol!=null);
+  const vmax = Math.max(...fs.map(f=>f.valor||0));
+  const tr = D.riesgos.map(r=>{
+    const g = fs.filter(f=>f.riesgo===r);
+    return {type:'scatter', mode:'markers', name:r, showlegend:false, x:g.map(f=>f.vol), y:g.map(f=>f.r1),
+      text:g.map(f=>f.nombre), customdata:g.map(f=>money(f.valor)),
+      marker:{size:g.map(f=>f.valor||0), sizemode:'area', sizeref:2*vmax/(46*46), sizemin:5, color:FILL[r], line:{color:'#1d2430',width:1}},
+      hovertemplate:'<b>%{text}</b><br>Rentabilidad: %{y:.2%}<br>Volatilidad: %{x:.2%}<br>Administra: %{customdata}<extra>'+r+'</extra>'};
+  });
+  // Etiqueta solo el fondo más grande de cada nivel de riesgo, para no superponer textos
+  const top = D.riesgos.map(r=>fs.filter(f=>f.riesgo===r).sort((a,b)=>b.valor-a.valor)[0]).filter(Boolean);
+  const ann = top.map((f,i)=>({x:Math.log10(f.vol), y:f.r1, text:f.nombre, showarrow:true, arrowhead:0, arrowwidth:0.8, arrowcolor:'#7a8596', ax:[-10,30,-40][i], ay:[-48,40,-40][i], font:{size:11.5,color:'#4a5566'}, bgcolor:'rgba(255,255,255,.85)'}));
+  const shapes = D.umbrales.map(u=>({type:'line', x0:u, x1:u, yref:'paper', y0:0, y1:1, line:{color:'#c9ced8',dash:'dot',width:1}}));
+  Plotly.react('g_scatter', tr, base({height:400, margin:{l:10,r:10,t:26,b:40}, annotations:ann, shapes,
+    xaxis:ax({type:'log', tickformat:'.1%', title:{text:'Volatilidad (escala logarítmica)',font:{size:12,color:'#4a5566'}}}),
+    yaxis:ax({tickformat:'.0%', title:{text:'Rentabilidad último año',font:{size:12,color:'#4a5566'}}})}), CFG);
+}
+
+let orden = {k:'valor', asc:false};
+function semana(){
+  const fs = vis().map(f=>({...f,
+    dval: (f.valor!=null && f.valor_ant)? f.valor/f.valor_ant-1 : null,
+    dinv: (f.inv_ant!=null)? f.inv-f.inv_ant : null,
+    rsem: f.ret_sem}));
+  fs.sort((a,b)=>{const x=a[orden.k], y=b[orden.k]; if(x==null) return 1; if(y==null) return -1; return (typeof x==='string'? x.localeCompare(y): x-y)*(orden.asc?1:-1)});
+  const cls = v=> v==null?'flat': v>0.0005?'up': v<-0.0005?'down':'flat';
+  const arrow = v=> v==null?'': v>0.0005?'▲ ': v<-0.0005?'▼ ':'';
+  const cols = [['nombre','Fondo'],['rsem','Rentab. de la semana'],['r1','Último año'],['valor','Valor del fondo'],['dval','Cambio del valor'],['inv','Inversionistas'],['dinv','Cambio inversionistas']];
+  let h = '<thead><tr>'+cols.map(([k,l])=>`<th data-k="${k}">${l}${orden.k===k?(orden.asc?' ↑':' ↓'):''}</th>`).join('')+'</tr></thead><tbody>';
+  for(const f of fs){
+    h += `<tr><td title="${f.riesgo}"><span class="tag" style="background:${COL[f.riesgo]}"></span>${f.nombre}</td>`+
+      `<td class="n ${cls(f.rsem==null?null:f.rsem*20)}">${f.rsem==null?'–':(f.rsem>0?'+':'')+pct(f.rsem,2)}</td><td class="n">${pct(f.r1,2)}</td>`+
+      `<td class="n">${money(f.valor)}</td><td class="n ${cls(f.dval)}">${arrow(f.dval)}${pct(f.dval,1)}</td>`+
+      `<td class="n">${num(f.inv)}</td><td class="n ${cls(f.dinv)}">${f.dinv==null?'–':arrow(f.dinv)+(f.dinv>0?'+':'')+num(f.dinv)}</td></tr>`;
+  }
+  const t = document.getElementById('t_semana'); t.innerHTML = h+'</tbody>';
+  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; orden = {k, asc: orden.k===k? !orden.asc : (k==='nombre'||k==='riesgo')}; semana();});
+  const d0 = new Date(D.fecha+'T12:00:00'); d0.setDate(d0.getDate()-7);
+  document.getElementById('semana_sub').textContent = `Del ${d0.toLocaleDateString('es-CO',{day:'numeric',month:'long'})} al ${fecha(D.fecha)}. El color del punto indica el nivel de riesgo. Rentabilidad de la semana: lo que ganó o perdió la unidad en esos 7 días (sin anualizar). Toque un encabezado para ordenar.`;
+}
+
+function selector(){
+  const s = document.getElementById('sel'); const prev = s.value;
+  s.innerHTML = '';
+  for(const r of D.riesgos){
+    const fs = vis().filter(f=>f.riesgo===r).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+    if(!fs.length) continue;
+    const og = document.createElement('optgroup'); og.label = r;
+    fs.forEach(f=>{const o=document.createElement('option'); o.value=f.id; o.textContent=f.nombre; og.appendChild(o);});
+    s.appendChild(og);
+  }
+  if([...s.options].some(o=>o.value===prev)) s.value = prev;
+  else { const big = vis().slice().sort((a,b)=>b.valor-a.valor)[0]; if(big) s.value = big.id; }
+  s.onchange = detalle;
+}
+
+function detalle(){
+  const f = D.fondos.find(x=>x.id===document.getElementById('sel').value); if(!f) return;
+  const c = COL[f.riesgo];
+  document.getElementById('kpis').innerHTML =
+    `<div class="kpi">Último año<b>${pct(f.r1,2)}</b></div><div class="kpi">3 años (prom. anual)<b>${pct(f.r3,2)}</b></div>`+
+    `<div class="kpi">Volatilidad<b>${pct(f.vol,2)}</b></div><div class="kpi">Riesgo<b style="color:${c}">${f.riesgo}</b></div>`+
+    `<div class="kpi">Administra<b>${money(f.valor)}</b></div><div class="kpi">Inversionistas<b>${num(f.inv)}</b></div>`;
+
+  // Serie 12 meses
+  const xs = f.serie.map(p=>p[0]), ys = f.serie.map(p=>p[1]);
+  const last = f.serie[f.serie.length-1];
+  Plotly.react('g_serie', [{type:'scatter', mode:'lines', x:xs, y:ys, line:{color:c,width:2.2}, fill:'tozeroy', fillcolor:FILL[f.riesgo].replace(/[\d.]+\)$/,'0.10)'),
+      hovertemplate:'%{x|%d %b %Y}<br>Últimos 12 meses: %{y:.2%}<extra></extra>', showlegend:false}],
+    base({height:320, margin:{l:10,r:70,t:10,b:36}, hovermode:'x unified',
+      annotations: last? [{x:last[0], y:last[1], text:'<b>'+pct(last[1])+'</b>', showarrow:false, xanchor:'left', xshift:6, font:{size:13,color:'#1d2430'}}]:[],
+      xaxis:ax({gridcolor:'rgba(0,0,0,0)', tickformat:'%b %Y', range:[xs[0], last? last[0]:null]}), yaxis:ax({tickformat:'.0%', rangemode: Math.min(...ys)<0?'normal':'tozero'})}), CFG);
+
+  // Años calendario
+  const an = f.anual;
+  Plotly.react('g_anual', [{type:'bar', x:an.map(a=>a[2]? a[0]+'*' : String(a[0])), y:an.map(a=>a[1]),
+      marker:{color:an.map(a=>a[1]<0?'rgba(213,94,0,.6)': FILL[f.riesgo]), line:{color:'#1d2430',width:1}},
+      text:an.map(a=>pct(a[1])), textposition:'outside', cliponaxis:false, textfont:{size:11.5,color:'#4a5566'},
+      hovertemplate:'%{x}: %{y:.2%}<extra></extra>', showlegend:false}],
+    base({height:320, margin:{l:10,r:10,t:24,b:36}, bargap:0.35, xaxis:ax({type:'category', gridcolor:'rgba(0,0,0,0)'}), yaxis:ax({tickformat:'.0%'})}), CFG);
+  document.getElementById('anual_sub').textContent = an.some(a=>a[2])? 'Efectiva del año · * año corrido hasta la fecha de corte' : 'Efectiva del año';
+
+  // Emisores
+  const em = (f.comp['Emisor']||[]).slice().reverse();
+  const emA = Object.fromEntries((f.comp_ant['Emisor']||[]));
+  if(em.length){
+    Plotly.react('g_emis', [{type:'bar', orientation:'h', y:em.map(e=>e[0]), x:em.map(e=>e[1]),
+        marker:{color:FILL[f.riesgo], line:{color:'#1d2430',width:1}},
+        text:em.map(e=>{const a=emA[e[0]]; const d = (f.comp_corte_ant && a!=null)? e[1]-a : null; return pct(e[1]) + (f.comp_corte_ant? (a==null? '  · nuevo' : (Math.abs(d)>=0.0005? `  (${pp(d)})`:'')) : '');}),
+        textposition:'outside', cliponaxis:false, textfont:{size:11.5,color:'#4a5566'},
+        hovertemplate:'%{y}: %{x:.2%}<extra></extra>', showlegend:false}],
+      base({height:Math.max(260, 30*em.length+50), margin:{l:10,r:110,t:6,b:30}, bargap:0.3,
+        xaxis:ax({tickformat:'.0%', range:[0, Math.max(...em.map(e=>e[1]))*1.15]}), yaxis:ax({gridcolor:'rgba(0,0,0,0)', tickfont:{size:12}})}), CFG);
+    document.getElementById('emis_sub').textContent = `Participación en el portafolio · ficha técnica con corte al ${fecha(f.comp_corte)}` + (f.comp_corte_ant? ` · entre paréntesis, el cambio frente al ${fecha(f.comp_corte_ant)}`:'');
+  } else {
+    document.getElementById('g_emis').innerHTML = '<div class="empty">Este fondo no tiene ficha técnica legible este mes.</div>';
+    document.getElementById('emis_sub').textContent = '';
+  }
+
+  // Composición por dimensión
+  const dsel = document.getElementById('dim');
+  const dims = ['Activo','Tipo de renta','Calificación','Sector económico','Moneda','País emisor'].filter(d=>f.comp[d]);
+  const prevDim = dsel.value; dsel.innerHTML = dims.map(d=>`<option>${d}</option>`).join('');
+  if(dims.includes(prevDim)) dsel.value = prevDim; else if(dims.includes('Tipo de renta')) dsel.value='Tipo de renta';
+  const drawComp = ()=>{
+    const d = dsel.value; const rows = (f.comp[d]||[]).filter(r=>r[1]>=0.0005).sort((a,b)=>a[1]-b[1]);
+    const A = Object.fromEntries((f.comp_ant[d]||[]));
+    if(!rows.length){ document.getElementById('g_comp').innerHTML='<div class="empty">Sin datos de composición para este fondo.</div>'; return; }
+    Plotly.react('g_comp', [{type:'bar', orientation:'h', y:rows.map(r=>r[0]), x:rows.map(r=>r[1]),
+        marker:{color:'rgba(29,36,48,.55)', line:{color:'#1d2430',width:1}},
+        text:rows.map(r=>{const a=A[r[0]]; const dd=(f.comp_corte_ant&&a!=null)? r[1]-a : null; return pct(r[1]) + (dd!=null && Math.abs(dd)>=0.0005? `  (${pp(dd)})`:'');}),
+        textposition:'outside', cliponaxis:false, textfont:{size:11.5,color:'#4a5566'},
+        hovertemplate:'%{y}: %{x:.2%}<extra></extra>', showlegend:false}],
+      base({height:Math.max(220, 30*rows.length+50), margin:{l:10,r:110,t:6,b:30}, bargap:0.3,
+        xaxis:ax({tickformat:'.0%', range:[0, Math.max(...rows.map(r=>r[1]))*1.15]}), yaxis:ax({gridcolor:'rgba(0,0,0,0)', tickfont:{size:12}})}), CFG);
+  };
+  dsel.onchange = drawComp; drawComp();
+  document.getElementById('comp_sub').textContent = f.comp_corte? `Composición del portafolio · corte al ${fecha(f.comp_corte)}` : '';
+}
+
+function heat(){
+  const fs = vis().filter(f=>f.anual.length).sort((a,b)=> D.riesgos.indexOf(b.riesgo)-D.riesgos.indexOf(a.riesgo) || (a.r1||0)-(b.r1||0));
+  const years = [...new Set(fs.flatMap(f=>f.anual.map(a=>a[0])))].sort();
+  const parcial = new Set(fs.flatMap(f=>f.anual.filter(a=>a[2]).map(a=>a[0])));
+  const xl = years.map(y=> parcial.has(y)? y+'*' : String(y));
+  const z = fs.map(f=>years.map(y=>{const a=f.anual.find(a=>a[0]===y); return a? a[1]: null;}));
+  const lim = 0.20;
+  const zc = z.map(r=>r.map(v=> v==null? null : Math.max(-lim, Math.min(lim, v))));
+  Plotly.react('g_heat', [{type:'heatmap', x:xl, y:fs.map(f=>f.nombre), z:zc, zmin:-lim, zmax:lim, zmid:0,
+      colorscale:[[0,'#B4460A'],[0.35,'#F0B48C'],[0.5,'#f2f2f2'],[0.65,'#9CC7E6'],[1,'#00507F']], showscale:false, xgap:2, ygap:2,
+      text:z.map(r=>r.map(v=> v==null? '' : (v*100).toLocaleString('es-CO',{maximumFractionDigits:1}))), texttemplate:'%{text}', textfont:{size:11},
+      customdata:z, hovertemplate:'<b>%{y}</b><br>%{x}: %{customdata:.2%}<extra></extra>'}],
+    base({height:Math.max(300, 24*fs.length+70), margin:{l:10,r:10,t:30,b:10},
+      xaxis:ax({side:'top', type:'category', gridcolor:'rgba(0,0,0,0)'}), yaxis:ax({gridcolor:'rgba(0,0,0,0)', tickfont:{size:12}})}), CFG);
+}
+
+function render(){ filters(); rank(); violin(); scatter(); semana(); selector(); detalle(); heat(); }
+tiles(); render();
+</script>
+</body>
+</html>
