@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import sys
 import traceback
 from pathlib import Path
@@ -88,19 +89,38 @@ def composicion(usar_cache: bool) -> tuple[pd.DataFrame, pd.DataFrame, list[str]
     return actual, anterior, avisos
 
 
+def _estado(ok: bool, d: dict | None, avisos: list[str], error: str | None) -> dict:
+    ahora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).strftime("%Y-%m-%d %H:%M")
+    cortes = sorted({f["comp_corte"] for f in (d or {}).get("fondos", []) if f.get("comp_corte")})
+    return {"ok": ok, "revisado": ahora,
+            "rentabilidad_hasta": (d or {}).get("fecha"),
+            "composicion_hasta": cortes[-1] if cortes else None,
+            "avisos": avisos, "error": error}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", action="store_true")
+    ap.add_argument("--simular-error", action="store_true", help="prueba el aviso de error")
     args = ap.parse_args()
     err = DATA / "ultimo_error.txt"
+    ultimo = DATA / "ultimo_dashboard.json"
     try:
+        if args.simular_error:
+            raise datos.FormatoCambiado("Error simulado para probar el aviso")
         sem, cierres, mensual = rentabilidades(args.cache)
         fin = max(sem["fecha_corte"])
         tabla, rep = metricas.resumen(sem, fin)
         if tabla[tabla["aval"]].shape[0] < 10:
             raise datos.FormatoCambiado(f"Solo quedaron {tabla['aval'].sum()} fondos de Aval tras el cálculo")
-        comp, comp_prev, avisos = composicion(args.cache)
+        try:
+            comp, comp_prev, avisos = composicion(args.cache)
+        except Exception as e:  # noqa: BLE001  — la rentabilidad se publica aunque fallen las fichas
+            comp, comp_prev, avisos = composicion(True)
+            avisos = [f"No se pudieron leer las fichas técnicas de Aval Fiduciaria: {e}"]
         d = construir.datos_dashboard(tabla, rep, cierres, mensual, comp, comp_prev, fin)
+        d["estado"] = _estado(True, d, avisos, None)
+        ultimo.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         construir.escribir_sitio(d, RAIZ / "site")
         tabla.drop(columns=["aval"]).to_csv(DATA / "resumen_fondos.csv", index=False)
         hist = DATA / "historial_semanal.csv"
@@ -110,16 +130,24 @@ def main() -> int:
             fila = pd.concat([h[h["fecha"] != str(fin)], fila])
         fila.to_csv(hist, index=False)
         if avisos:
-            print("Avisos de fichas técnicas:\n  " + "\n  ".join(avisos))
-        if err.exists():
+            err.write_text("AVISO (actualización parcial)\n" + "\n".join(avisos), encoding="utf-8")
+            print("Avisos:\n  " + "\n  ".join(avisos))
+        elif err.exists():
             err.unlink()
         print(f"Dashboard actualizado con datos al {fin}: {len(d['fondos'])} fondos.")
         return 0
     except Exception as e:  # noqa: BLE001
         DATA.mkdir(exist_ok=True)
-        err.write_text(f"{type(e).__name__}: {e}\n\n{traceback.format_exc()}", encoding="utf-8")
-        print(f"ERROR: {e}", file=sys.stderr)
-        return 1
+        msg = f"{type(e).__name__}: {e}"
+        err.write_text(f"{msg}\n\n{traceback.format_exc()}", encoding="utf-8")
+        print(f"ERROR: {msg}", file=sys.stderr)
+        # Se vuelve a publicar la última versión buena, con el aviso visible en la página
+        if ultimo.exists():
+            d = json.loads(ultimo.read_text(encoding="utf-8"))
+            prev = d.get("estado") or {}
+            d["estado"] = _estado(False, d, prev.get("avisos", []), msg)
+            construir.escribir_sitio(d, RAIZ / "site")
+        return 0
 
 
 if __name__ == "__main__":

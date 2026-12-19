@@ -42,6 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/ultimo_error.txt 2>/dev/null || true
           git add data site
           git diff --cached --quiet || git commit -m "Datos actualizados $(date -u +%Y-%m-%d)"
           git push
@@ -52,6 +53,14 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Revisar si hubo error en los datos
+        run: |
+          if [ -f data/ultimo_error.txt ]; then
+            echo "::error::La actualización no se completó. Ver data/ultimo_error.txt"
+            cat data/ultimo_error.txt
+            exit 1
+          fi
 
       - name: Cerrar el aviso de falla si quedó abierto
         if: success()
@@ -74,7 +83,7 @@ jobs:
             try { detalle = fs.readFileSync('data/ultimo_error.txt', 'utf8').slice(0, 6000); } catch (e) {}
             const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const body = [
-              'La actualización semanal del dashboard **no se pudo completar**. El sitio sigue mostrando los datos de la última actualización exitosa.',
+              'La actualización semanal del dashboard **no se pudo completar**. El sitio sigue mostrando los datos de la última actualización exitosa y un aviso rojo con este error.',
               '', 'Causa más probable: la Superfinanciera (datos.gov.co) o Aval Fiduciaria cambiaron el formato de sus datos o de sus fichas técnicas.',
               '', `Ejecución: ${run}`, '', '```', detalle, '```'
             ].join('\n');
