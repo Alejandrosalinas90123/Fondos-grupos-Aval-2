@@ -140,7 +140,24 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
   </div>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>
+// Carga la librería de gráficas desde varios servidores, por si alguno está bloqueado o lento
+window.cargarPlotly = new Promise((ok, mal) => {
+  const urls = ['plotly-2.35.2.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js',
+                'https://cdn.plot.ly/plotly-2.35.2.min.js',
+                'https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js'];
+  const probar = i => {
+    if (window.Plotly) return ok(window.Plotly);
+    if (i >= urls.length) return mal(new Error('No se pudo cargar la librería de gráficas'));
+    const s = document.createElement('script'); s.src = urls[i]; s.async = true;
+    const t = setTimeout(() => { s.onload = s.onerror = null; probar(i + 1); }, 12000);
+    s.onload = () => { clearTimeout(t); window.Plotly ? ok(window.Plotly) : probar(i + 1); };
+    s.onerror = () => { clearTimeout(t); probar(i + 1); };
+    document.head.appendChild(s);
+  };
+  probar(0);
+});
+</script>
 <script>
 {
 const D = /*__DATOS__*/null;
@@ -280,8 +297,10 @@ function recorte(serie){
   return serie.filter(p => new Date(p[0]) >= ini);
 }
 
+let listo = false;
 function grafica(){
   const f = fondo(); if (!f) return;
+  if (!listo){ $('g').innerHTML = '<div style="padding:60px 0;text-align:center;color:#7a8596">Cargando la gráfica…</div>'; }
   const c = COL[f.riesgo];
   const base = {font:FONT, paper_bgcolor:'#fff', plot_bgcolor:'#fff', margin:{l:8,r:90,t:18,b:34}, showlegend:false,
     hoverlabel:{bgcolor:'#fff', bordercolor:'#c9ced8', font:FONT}};
@@ -342,7 +361,7 @@ function grafica(){
     $('dimsel').querySelectorAll('button').forEach(b => b.onclick = () => { dim = b.dataset.d; ficha(); grafica(); });
     if (!dims.length){
       $('ctitle').textContent = 'En qué invierte'; $('csub').textContent = 'Este fondo no tiene ficha técnica legible este mes.';
-      Plotly.purge('g'); $('g').innerHTML = ''; $('cfoot').textContent = ''; return;
+      if (listo) Plotly.purge('g'); $('g').innerHTML = ''; $('cfoot').textContent = ''; return;
     }
     const items = itemsComp(f);
     const A = Object.fromEntries(f.comp_ant[dim]||[]);
@@ -363,8 +382,12 @@ function grafica(){
     lay = Object.assign(base, {margin:{l:0,r:0,t:6,b:6}});
     $('cfoot').textContent = f.comp_corte_ant ? `Cambios frente a la ficha del ${fecha(f.comp_corte_ant)}.` : '';
   }
+  if (!listo) { pendiente = [data, lay]; return; }
   Plotly.react('g', data, lay, {displayModeBar:false, responsive:true});
 }
+let pendiente = null;
+window.cargarPlotly.then(() => { listo = true; $('g').innerHTML = ''; grafica(); })
+  .catch(() => { $('g').innerHTML = '<div style="padding:60px 20px;text-align:center;color:#b3261e">No se pudo cargar la gráfica. Revise la conexión a internet y recargue la página.</div>'; });
 
 function cinta(){
   const fs = vis().slice().sort((a,b)=>b.valor-a.valor);

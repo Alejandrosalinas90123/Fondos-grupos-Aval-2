@@ -74,8 +74,10 @@ def escribir_sitio(datos: dict, destino: Path, plotly_js: Path | None = None,
     html = PLANTILLA.read_text(encoding="utf-8").replace(
         "/*__DATOS__*/null", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
     if plotly_js:  # versión autocontenida, sin depender del CDN
-        tag = '<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>'
-        html = html.replace(tag, "<script>" + plotly_js.read_text(encoding="utf-8") + "</script>")
+        html = html.replace("<script>\n// Carga la librería", "<script>" + plotly_js.read_text(encoding="utf-8") + "</script>\n<script>\n// Carga la librería", 1)
+    vendor = Path(__file__).with_name("vendor") / "plotly-2.35.2.min.js"
+    if vendor.exists() and not plotly_js:  # copia local de la librería de gráficas
+        (destino / vendor.name).write_bytes(vendor.read_bytes())
     out = destino / nombre
     out.write_text(html, encoding="utf-8")
     return out
