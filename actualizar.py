@@ -32,9 +32,9 @@ def _leer(path: Path) -> pd.DataFrame:
 
 def rentabilidades(usar_cache: bool):
     CACHE.mkdir(parents=True, exist_ok=True)
-    f_sem, f_cie = CACHE / "semanal.csv.gz", CACHE / "cierres.csv.gz"
-    if usar_cache and f_sem.exists() and f_cie.exists():
-        return _leer(f_sem), _leer(f_cie)
+    f_sem, f_cie, f_mes = CACHE / "semanal.csv.gz", CACHE / "cierres.csv.gz", CACHE / "mensual.csv.gz"
+    if usar_cache and f_sem.exists() and f_cie.exists() and f_mes.exists():
+        return _leer(f_sem), _leer(f_cie), _leer(f_mes)
     datos.validar_esquema()
     fin = datos.ultima_fecha(datos.ENTIDADES_AVAL)
     if (dt.date.today() - fin).days > 30:
@@ -43,11 +43,14 @@ def rentabilidades(usar_cache: bool):
     sem = datos.descargar_fechas(datos.semanas(fin, 157), datos.ENTIDADES_AVAL)
     cierres = datos.descargar_fechas([dt.date(2016, 1, 1)] + [dt.date(y, 12, 31) for y in range(2016, fin.year)],
                                      datos.ENTIDADES_AVAL)
+    meses = [d.date() for d in pd.date_range("2016-01-31", fin, freq="ME")]
+    mensual = datos.descargar_fechas(meses, datos.ENTIDADES_AVAL)
     if sem.empty or sem[sem["fecha_corte"] == fin].empty:
         raise datos.FormatoCambiado("La descarga semanal llegó vacía")
     sem.to_csv(f_sem, index=False)
     cierres.to_csv(f_cie, index=False)
-    return sem, cierres
+    mensual.to_csv(f_mes, index=False)
+    return sem, cierres, mensual
 
 
 def composicion(usar_cache: bool) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
@@ -91,13 +94,13 @@ def main() -> int:
     args = ap.parse_args()
     err = DATA / "ultimo_error.txt"
     try:
-        sem, cierres = rentabilidades(args.cache)
+        sem, cierres, mensual = rentabilidades(args.cache)
         fin = max(sem["fecha_corte"])
         tabla, rep = metricas.resumen(sem, fin)
         if tabla[tabla["aval"]].shape[0] < 10:
             raise datos.FormatoCambiado(f"Solo quedaron {tabla['aval'].sum()} fondos de Aval tras el cálculo")
         comp, comp_prev, avisos = composicion(args.cache)
-        d = construir.datos_dashboard(tabla, rep, cierres, comp, comp_prev, fin)
+        d = construir.datos_dashboard(tabla, rep, cierres, mensual, comp, comp_prev, fin)
         construir.escribir_sitio(d, RAIZ / "site")
         tabla.drop(columns=["aval"]).to_csv(DATA / "resumen_fondos.csv", index=False)
         hist = DATA / "historial_semanal.csv"

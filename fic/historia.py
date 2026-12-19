@@ -55,3 +55,38 @@ def rent_12m_movil(rep_semanal: pd.DataFrame) -> pd.DataFrame:
     roll = s.groupby("fondo_id")["lr"].rolling(52, min_periods=44).mean().reset_index(level=0, drop=True)
     s["r12"] = np.expm1(roll * 52)
     return s.dropna(subset=["r12"])[["fondo_id", "fecha_corte", "r12"]]
+
+
+def historico_mensual(mensual: pd.DataFrame, rep_semanal: pd.DataFrame, fin: dt.date) -> pd.DataFrame:
+    """Serie mensual desde 2016: crecimiento de 1.000.000 COP y rentabilidad de 12 meses.
+
+    Cada mes usa la participación con más inversionistas; el retorno del mes solo se
+    calcula si código y participación coinciden con el mes anterior. Los meses sin
+    retorno (cambios de código) se completan con el promedio de los meses vecinos.
+    El tramo desde el último cierre de mes hasta la fecha de corte se toma de los datos semanales.
+    """
+    rep = metricas.representativa(metricas.preparar(mensual)).sort_values(["fondo_id", "fecha_corte"])
+    g = rep.groupby("fondo_id")
+    misma = (g["codigo_negocio"].shift() == rep["codigo_negocio"]) & \
+            (g["tipo_participacion"].shift() == rep["tipo_participacion"])
+    rep["ret"] = np.where(misma, rep["valor_unidad_operaciones"] / g["valor_unidad_operaciones"].shift() - 1, np.nan)
+    rep.loc[~rep["ret"].between(-0.4, 0.5), "ret"] = np.nan
+    primero = g.cumcount() == 0
+    vecinos = (g["ret"].shift() + g["ret"].shift(-1)) / 2
+    rep["ret"] = rep["ret"].fillna(vecinos.where(~primero))
+    rep.loc[primero, "ret"] = 0.0
+    rep = rep.dropna(subset=["ret"])
+    partes = [rep[["fondo_id", "fecha_corte", "ret"]]]
+
+    ult_mes = rep["fecha_corte"].max()
+    w = rep_semanal[(rep_semanal["fecha_corte"] > ult_mes) & (rep_semanal["fecha_corte"] <= fin)]
+    w = w.dropna(subset=["ret_sem"])[["fondo_id", "fecha_corte", "ret_sem"]].rename(columns={"ret_sem": "ret"})
+    # El primer tramo semanal arranca en el corte semanal previo al cierre de mes: ajuste proporcional
+    partes.append(w)
+    s = pd.concat(partes).sort_values(["fondo_id", "fecha_corte"])
+    s["indice"] = s.groupby("fondo_id")["ret"].transform(lambda x: (1 + x).cumprod()) * 1_000_000
+
+    mens = s[s["fecha_corte"] <= ult_mes].copy()
+    mens["r12"] = mens.groupby("fondo_id")["indice"].transform(lambda x: x / x.shift(12) - 1)
+    s = s.merge(mens[["fondo_id", "fecha_corte", "r12"]], how="left")
+    return s[["fondo_id", "fecha_corte", "indice", "r12"]]

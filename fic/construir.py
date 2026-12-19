@@ -17,13 +17,14 @@ def _r(x, n=5):
     return None if x is None or (isinstance(x, float) and not np.isfinite(x)) or pd.isna(x) else round(float(x), n)
 
 
-def datos_dashboard(tabla: pd.DataFrame, rep: pd.DataFrame, cierres: pd.DataFrame,
+def datos_dashboard(tabla: pd.DataFrame, rep: pd.DataFrame, cierres: pd.DataFrame, mensual: pd.DataFrame,
                     comp: pd.DataFrame, comp_prev: pd.DataFrame, fin: dt.date) -> dict:
     aval = tabla[tabla["aval"]].copy()
     ids = set(aval["fondo_id"])
     anual = historia.anual_calendario(cierres, rep, fin)
     anual = anual[anual["fondo_id"].isin(ids)]
     movil = historia.rent_12m_movil(rep[rep["fondo_id"].isin(ids)])
+    hist = historia.historico_mensual(mensual, rep[rep["fondo_id"].isin(ids)], fin)
 
     def comp_de(df, codigo):
         if df is None or df.empty:
@@ -44,6 +45,11 @@ def datos_dashboard(tabla: pd.DataFrame, rep: pd.DataFrame, cierres: pd.DataFram
             corte_ant, cmp_ant = None, {}
         a = anual[anual["fondo_id"] == f.fondo_id].sort_values("anio")
         m = movil[movil["fondo_id"] == f.fondo_id]
+        h = hist[hist["fondo_id"] == f.fondo_id]
+        # Rentabilidad 12 meses: mensual antes de que empiece la serie semanal, semanal después
+        ini_sem = m["fecha_corte"].min() if len(m) else fin
+        r12 = [[str(d), _r(v)] for d, v in zip(h["fecha_corte"], h["r12"]) if d < ini_sem and pd.notna(v)]
+        r12 += [[str(d), _r(v)] for d, v in zip(m["fecha_corte"], m["r12"])]
         fondos.append({
             "id": f.fondo_id, "nombre": f.nombre, "nombre_largo": f.nombre_patrimonio,
             "codigo": f.codigo_negocio, "tipo": f.nombre_subtipo_patrimonio.replace("FIC ", "").capitalize(),
@@ -52,7 +58,8 @@ def datos_dashboard(tabla: pd.DataFrame, rep: pd.DataFrame, cierres: pd.DataFram
             "valor": _r(f.valor_fondo / 1e6, 0), "valor_ant": _r(f.valor_fondo_sem_ant / 1e6, 0),
             "inv": int(f.inversionistas), "inv_ant": None if pd.isna(f.inversionistas_sem_ant) else int(f.inversionistas_sem_ant),
             "anual": [[int(y), _r(v), bool(p)] for y, v, p in zip(a["anio"], a["rent"], a["parcial"])],
-            "serie": [[str(d), _r(v)] for d, v in zip(m["fecha_corte"], m["r12"])],
+            "r12": r12,
+            "crec": [[str(d), _r(v, 0)] for d, v in zip(h["fecha_corte"], h["indice"])],
             "comp": cmp, "comp_corte": corte, "comp_ant": cmp_ant, "comp_corte_ant": corte_ant,
         })
     return {"fecha": str(fin), "generado": dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).strftime("%Y-%m-%d %H:%M"),
