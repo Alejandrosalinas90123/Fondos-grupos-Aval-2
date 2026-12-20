@@ -97,6 +97,8 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
 .alert pre{white-space:pre-wrap;font-size:12px;background:rgba(255,255,255,.6);padding:8px 10px;border-radius:8px;margin:6px 0 0;max-height:160px;overflow:auto}
 .alert button{margin-left:auto;font:700 12.5px Manrope,sans-serif;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;padding:7px 10px;cursor:pointer;flex:none;min-height:34px}
 .ok{color:#5fd39a}
+.guia{font:700 13.5px Manrope,sans-serif;color:var(--soft);text-decoration:none;padding:8px 0;min-height:36px;display:flex;align-items:center}
+.guia:hover{color:#fff}
 .disc{font-size:11.5px;color:var(--ink3);margin-top:6px;max-width:150em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -106,6 +108,7 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
   <div class="top">
     <div class="brand">Fondos de inversión colectiva · Grupo Aval<small id="meta">Cargando datos…</small></div>
     <div class="filt" id="filt"></div>
+    <a class="guia" href="asesores.html">Guía del asesor ↗</a>
     <select id="sel" aria-label="Fondo"></select>
   </div>
 

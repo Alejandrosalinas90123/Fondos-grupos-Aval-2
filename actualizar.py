@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from fic import construir, datos, fichas, metricas
+from fic import asesores, construir, datos, fichas, metricas
 
 RAIZ = Path(__file__).parent
 DATA = RAIZ / "data"
@@ -122,6 +122,7 @@ def main() -> int:
         d["estado"] = _estado(True, d, avisos, None)
         ultimo.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         construir.escribir_sitio(d, RAIZ / "site")
+        asesores.escribir_pagina(d, RAIZ / "site")
         tabla.drop(columns=["aval"]).to_csv(DATA / "resumen_fondos.csv", index=False)
         hist = DATA / "historial_semanal.csv"
         fila = tabla[tabla["aval"]][["fondo_id", "nombre", "riesgo", "r1", "r3", "vol", "valor_fondo", "inversionistas"]].assign(fecha=str(fin))
@@ -147,6 +148,7 @@ def main() -> int:
             prev = d.get("estado") or {}
             d["estado"] = _estado(False, d, prev.get("avisos", []), msg)
             construir.escribir_sitio(d, RAIZ / "site")
+            asesores.escribir_pagina(d, RAIZ / "site")
         return 0
 
 
