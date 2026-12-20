@@ -166,6 +166,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .pick label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-d);cursor:pointer;font-size:14px;font-weight:600;color:var(--soft);min-height:40px}
 .pick input{width:18px;height:18px;accent-color:#56B4E9}
 .pick small{margin-left:auto;color:var(--mute);font-weight:700}
+.stick{position:sticky;top:-22px;z-index:5;background:#fff;margin:-22px -36px 10px;padding:10px 36px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;transform:translateY(-100%);opacity:0;transition:opacity .15s}
+.stick.on{transform:none;opacity:1}
+.stick b{font-size:18px;font-weight:800}
+.stick span{font-size:13px;color:var(--ink2)}
+.stick i{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
 .foot{grid-column:1/-1;border-top:1px solid var(--line);padding:8px 30px;font-size:11.5px;color:var(--ink3);background:#fafbfc}
 .empty{padding:40px 0;color:var(--ink2);font-size:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -406,7 +411,7 @@ const PLZ = [[6,'6 meses'],[12,'1 año'],[24,'2 años'],[36,'3 años'],[60,'5 a�
 const plazoDef = () => S.plazo || [12,12,24,60][S.h];
 function simulador(f){
   const m = plazoDef(), e = escenarios(f, m), lbl = PLZ.find(x=>x[0]===m)[1];
-  const head = `<div class="simh"><h2>Si invierte ${pesos(S.monto)} durante ${lbl}</h2><div class="plz" id="plz">${PLZ.map(([k,t])=>`<button data-m="${k}" class="${k===m?'on':''}">${t}</button>`).join('')}</div></div>`;
+  const head = `<div class="simh"><h2>Si invierte ${pesos(S.monto)} en ${esc(f.nombre)} durante ${lbl}</h2><div class="plz" id="plz">${PLZ.map(([k,t])=>`<button data-m="${k}" class="${k===m?'on':''}">${t}</button>`).join('')}</div></div>`;
   if (!e) return `<div class="sim">${head}<p class="note">Este fondo no tiene historia suficiente para un periodo de ${lbl}.</p></div>`;
   const top = Math.max(...[e.peor,e.tip,e.mejor].map(Math.abs)) || 1;
   const fila = (t, r) => `<div class="l">${t}</div><div class="bar"><i class="${r<0?'n':''}" style="width:${Math.max(Math.abs(r)/top*100,1)}%"></i></div><div class="v">${pesos(S.monto*(1+r))}<small>${r<0?'pierde':'gana'} ${pesos(Math.abs(S.monto*r))}</small></div>`;
@@ -421,7 +426,7 @@ function seguridad(f){
   it.push(['Vigilado','Lo supervisa la Superintendencia Financiera, que publica a diario su valor y su rentabilidad.']);
   if (/AAA/.test(p.calificacion||'')) it.push(['Calificación independiente',`${p.calificacion}: AAA es la nota más alta de calidad crediticia.`]);
   if (top) it.push(['Repartido',`Su emisor más grande pesa ${pct(top[1])} del fondo.`]);
-  return `<div class="sec"><h3>Por qué su dinero está protegido</h3><div class="safe">${it.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div></div>`;
+  return `<div class="sec"><h3>Por qué su dinero en ${esc(f.nombre)} está protegido</h3><div class="safe">${it.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div></div>`;
 }
 function compCDT(f){                  // con qué plazo de CDT compararlo
   const R = D.ref; if (!R || !R.cdt) return null;
@@ -438,7 +443,7 @@ function bloqueCDT(f){
     ...Object.entries(R.cdt360_aval||{}).map(([b,v])=>[`CDT a 360 días ${b}`, v]),
     ['Cuenta de ahorros (saldo promedio personas)', R.ahorro]].filter(x=>x[1]!=null);
   const top = Math.max(...filas.map(x=>x[1]));
-  return `<div class="sec"><h3>Frente a un CDT y una cuenta de ahorros</h3><div class="ref">${filas.map(([t,v,me])=>`<span class="${me?'me':''}">${esc(t)}</span><div class="bar ${me?'me':''}"><i style="width:${Math.max(v/top*100,1)}%"></i></div><b>${pct(v)}</b>`).join('')}</div>
+  return `<div class="sec"><h3>${esc(f.nombre)} frente a un CDT y una cuenta de ahorros</h3><div class="ref">${filas.map(([t,v,me])=>`<span class="${me?'me':''}">${esc(t)}</span><div class="bar ${me?'me':''}"><i style="width:${Math.max(v/top*100,1)}%"></i></div><b>${pct(v)}</b>`).join('')}</div>
     <p class="note">Tasas efectivas anuales de los bancos, promedio ponderado por monto del ${fecha(R.desde)} al ${fecha(R.hasta)} (Superintendencia Financiera, formato 441). El CDT paga una tasa fija pactada hoy; el fondo muestra lo que ya rentó.</p></div>`;
 }
 function bloqueMercado(f){
@@ -454,7 +459,7 @@ function bloqueMercado(f){
   const etiquetas = `<div style="position:relative;height:36px;font-size:12.5px;font-weight:800;margin-top:4px">
     <span style="position:absolute;left:${(x(f.r1)/W*100).toFixed(1)}%;transform:translateX(-50%);color:#0072B2;white-space:nowrap">${esc(f.nombre)} ${pct(f.r1)}</span>
     <span style="position:absolute;top:17px;left:${(x(M.mediana)/W*100).toFixed(1)}%;transform:translateX(-50%);color:#4a5566;white-space:nowrap;font-weight:700">Mediana ${pct(M.mediana)}</span></div>`;
-  return `<div class="sec"><h3>Frente a fondos parecidos de otras fiduciarias · solo para el asesor</h3>
+  return `<div class="sec"><h3>${esc(f.nombre)} frente a fondos parecidos de otras fiduciarias · solo para el asesor</h3>
     <p style="margin:0 0 4px;font-size:15px"><b>Puesto ${M.puesto} de ${M.n}</b> en rentabilidad del último año, ${pos}. Grupo: ${esc(M.grupo)}${/cerrad/i.test(f.p?.tipo_fic||'')?' (cerrados)':' (abiertos)'}.</p>
     ${s}${etiquetas}
     <div class="ref" style="margin-top:6px">${M.mejores.map(([n,a,v])=>`<span>${esc(n)}<br><small style="color:var(--ink3)">${esc(a)}</small></span><div class="bar"><i style="width:${Math.max(v/Math.max(M.mejores[0][2],f.r1)*100,1)}%"></i></div><b>${pct(v)}</b>`).join('')}
@@ -481,7 +486,7 @@ function objeciones(f){
   if (f.mercado){ const M=f.mercado, b=M.mejores[0];
     o.push(['“En otro banco me ofrecen más”', `Puede ser: entre ${M.n} fondos parecidos del mercado, este va en el puesto ${M.puesto} y el que más rentó en el último año fue ${b[0]} (${b[1]}) con ${pct(b[2])}. Antes de comparar, pregunte el plazo, el monto mínimo y en qué invierte ese fondo; muchos de los que más rinden tienen pacto largo o invierten en crédito privado. Si el cliente busca lo mismo que este fondo ofrece, resalte ${r.t==='A la vista'?'la liquidez diaria, ':''}la calificación y la trayectoria.`]); }
   if (k) o.push([`“¿Por qué este y no otro fondo?”`, `Entre los ${pares.length} fondos de riesgo ${f.riesgo.toLowerCase()} de Aval, es el n.º ${k} en rentabilidad del último año.${top?` Su mayor inversión es ${top[0]} (${pct(top[1])}).`:''} Use la pestaña “Comparar fondos” para mostrárselo junto a otros dos.`]);
-  return `<div class="sec obj"><h3>Si el cliente dice…</h3>${o.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
+  return `<div class="sec obj"><h3>Si el cliente dice… (respuestas para ${esc(f.nombre)})</h3>${o.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 }
 
 function pitch(f){
@@ -491,6 +496,7 @@ function pitch(f){
   const nv = nivel(f);
   $('main').classList.toggle('cli', cli);
   $('main').innerHTML = `
+    <div class="stick" id="stick" style="--c:${COL[nv]}"><i></i><b>${esc(f.nombre)}</b><span>${pct(f.r1,2)} último año · ${esc(r.t)} · desde ${esc(minTxt(f))} · costo ${esc(p.gastos||'–')}</span></div>
     <div class="rk" style="--c:${COL[nv]}"><i></i>Riesgo ${esc(nv.toLowerCase())} · ${esc(p.tipo_fic||f.tipo)}</div>
     <div class="fn">${esc(f.nombre)}</div>
     <p class="lede">${esc(p.para_quien||'')}${p.para_quien&&p.invierte_en?'. ':''}${p.invierte_en?`Invierte en ${esc(p.invierte_en.charAt(0).toLowerCase()+p.invierte_en.slice(1))}.`:''}</p>
@@ -501,13 +507,13 @@ function pitch(f){
       <div><span>Costo total al año</span><b>${esc(p.gastos||'–')}</b><small>Ya descontado de la rentabilidad</small></div>
     </div>
     ${simulador(f)}
-    <div class="ch"><h2>Lo que ha ganado en cada periodo de 12 meses</h2>
+    <div class="ch"><h2>Lo que ha ganado ${esc(f.nombre)} en cada periodo de 12 meses</h2>
       <p>${v ? `Cada barra es la rentabilidad de los 12 meses que terminan ese mes. ${v.pos===v.n?'Todos los periodos desde '+v.desde+' terminaron en ganancia.':`${v.pos} de ${v.n} periodos desde ${v.desde} terminaron en ganancia.`}` : ''}</p></div>
     <div id="g"></div>
     ${cli ? seguridad(f) : `
     <div class="cols">
-      <div><h3>Argumentos de venta</h3><ul class="args">${a.map(x=>`<li>${x}</li>`).join('')}${w.map(x=>`<li class="w">${x}</li>`).join('')}</ul></div>
-      <div><h3>Cómo decírselo al cliente</h3><ol class="say">${fr.map((x,i)=>`<li><q>${esc(x)}</q><button class="cp" data-i="${i}">Copiar</button></li>`).join('')}</ol>
+      <div><h3>Argumentos de venta de ${esc(f.nombre)}</h3><ul class="args">${a.map(x=>`<li>${x}</li>`).join('')}${w.map(x=>`<li class="w">${x}</li>`).join('')}</ul></div>
+      <div><h3>Cómo presentar ${esc(f.nombre)} al cliente</h3><ol class="say">${fr.map((x,i)=>`<li><q>${esc(x)}</q><button class="cp" data-i="${i}">Copiar</button></li>`).join('')}</ol>
         <a class="dash" href="https://alejandrosalinas90123.github.io/Fondos-grupos-Aval-2/" target="_blank" rel="noopener" id="vdash">Mostrarle el fondo en el dashboard →</a></div>
     </div>
     ${objeciones(f)}
@@ -516,6 +522,7 @@ function pitch(f){
     ${seguridad(f)}`}
     <p class="legal">Datos al ${fecha(D.fecha)} (Superintendencia Financiera) y fichas técnicas de Aval Fiduciaria${D.fichas_corte?` con corte al ${fecha(D.fichas_corte)}`:''}. Las rentabilidades pasadas no garantizan rentabilidades futuras. Los fondos de inversión colectiva no son depósitos, no tienen el seguro de depósitos de Fogafín y la gestión del administrador es de medio y no de resultado.${cli?'':' Esta guía ayuda a conversar con el cliente; no reemplaza su perfilamiento formal ni el reglamento del fondo.'}</p>`;
   grafica(f);
+  const mn = $('main'); mn.onscroll = () => { const st = $('stick'); if (st) st.classList.toggle('on', mn.scrollTop > 150); }; mn.onscroll();
   document.querySelectorAll('#plz button').forEach(b => b.onclick = () => { S.plazo = +b.dataset.m; render(); });
   document.querySelectorAll('.cp').forEach(b => b.onclick = async () => {
     try { await navigator.clipboard.writeText(fr[+b.dataset.i]); b.textContent = 'Copiado'; setTimeout(()=>b.textContent='Copiar', 1500); }
@@ -689,8 +696,8 @@ function vistaCalc(){
     <h1>${esc(i.t)}</h1>
     <p class="que">${esc(i.que)}</p>
     <div class="blk"><span>Fórmula</span><div><div class="f">${i.f}</div><p>${esc(i.como)}</p></div></div>
-    <div class="blk"><span>Ejemplo real</span><div class="ex">${i.ej(f)}</div></div>
-    ${cli?`<div class="blk"><span>Cómo decirlo</span><div><p style="font-size:16px">${esc(cli)}</p></div></div>`:''}
+    <div class="blk"><span>Ejemplo con ${esc(f.nombre)}</span><div class="ex">${i.ej(f)}</div></div>
+    ${cli?`<div class="blk"><span>Cómo decirlo (${esc(f.nombre)})</span><div><p style="font-size:16px">${esc(cli)}</p></div></div>`:''}
     <div class="why"><h3>Por qué esta guía está armada así</h3><ol>
       <li>Las gestoras colombianas presentan sus fondos agrupados por plazo y perfil, con comisión, monto mínimo y liquidez a la vista (por ejemplo, <a href="https://www.rankia.co/blog/fondos-inversion-colectiva-colombia/3716614-que-fondos-inversion-ofrece-bancolombia" target="_blank" rel="noopener">Bancolombia, en Rankia</a>). Por eso cada fondo muestra esos cuatro datos primero.</li>
       <li>Los cuestionarios de perfil de las gestoras grandes empiezan por dos preguntas: cuándo se necesita el dinero y cómo reacciona el cliente a una caída (<a href="https://investor.vanguard.com/tools-calculators/investor-questionnaire/your-results" target="_blank" rel="noopener">Vanguard, Investor Questionnaire</a>). La guía usa esas dos más el monto.</li>
