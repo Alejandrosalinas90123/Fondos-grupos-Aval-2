@@ -6,15 +6,15 @@
 <title>Guía del asesor · Fondos del Grupo Aval</title>
 <meta name="claude:search" content="Guía para asesores que venden los fondos de inversión colectiva de Aval Fiduciaria. Se elige el perfil del cliente (cuándo necesita el dinero, cuánto riesgo acepta y cuánto va a invertir) y aparecen los fondos que le sirven con rentabilidad, plazo, monto mínimo y gastos; para cada fondo hay argumentos de venta, frases listas para el cliente y una guía de cómo se calcula cada indicador del dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#08172e; --navy2:#0f2445; --navy3:#162e55; --line-d:rgba(255,255,255,.13); --mute:#93a5c4; --soft:#cfd9ea;
+  --navy:#003C69; --navy2:#002F53; --navy3:#0b4d82; --aval:#2C42D0; --avalr:#971E32; --line-d:rgba(255,255,255,.13); --mute:#b4c6dc; --soft:#cfd9ea;
   --ink:#121a26; --ink2:#4a5566; --ink3:#6f7a8b; --line:#e4e8ee;
-  --pos:#0072B2; --neg:#D55E00; --acc:#56B4E9;
+  --pos:#0072B2; --neg:#D55E00; --acc:#4DA8E3; --up:#1f9d5c; --dn:#d1453b;
 }
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Manrope,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
 button{font-family:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8ff;outline-offset:2px}
 .app{display:grid;grid-template-columns:clamp(300px,33vw,470px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:100vh;min-height:600px}
@@ -23,11 +23,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 @media(max-height:640px){.app{height:auto}}
 
 /* Barra superior */
-.top{grid-column:1/-1;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 30px;background:var(--navy);color:#fff;border-bottom:1px solid var(--line-d)}
+.top{grid-column:1/-1;display:flex;background:#002F53!important;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 30px;background:var(--navy);color:#fff;border-bottom:1px solid var(--line-d)}
 .brand{font-weight:800;font-size:17px;margin-right:auto}
 .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
 .tabs{display:flex;gap:22px;align-items:center}
-.tabs button,.tabs a{font:700 14px Manrope,sans-serif;background:none;border:0;color:var(--mute);padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;text-decoration:none;min-height:36px;display:flex;align-items:center}
+.tabs button,.tabs a{font:700 14px Montserrat,sans-serif;background:none;border:0;color:var(--mute);padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;text-decoration:none;min-height:36px;display:flex;align-items:center}
 .tabs button.on{color:#fff;border-bottom-color:#fff}
 .tabs a{color:var(--soft)}
 .tabs a:hover{color:#fff}
@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .monto span{font-size:26px;font-weight:800;color:var(--mute)}
 .monto input{all:unset;font-size:30px;font-weight:800;letter-spacing:-.02em;width:100%;color:#fff;font-variant-numeric:tabular-nums}
 .quick{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap}
-.quick button{background:none;border:0;color:var(--mute);font-size:12.5px;font-weight:700;padding:4px 0;cursor:pointer;min-height:28px}
+.quick button{background:none;border:0;color:var(--mute);font-size:13px;font-weight:700;padding:6px 0;cursor:pointer;min-height:40px}
 .quick button:hover{color:#fff}
 .res{margin:22px 0 0;border-top:1px solid var(--line-d);padding-top:12px}
 .res h4{margin:0 0 4px;font-size:13px;color:var(--soft);font-weight:600}
@@ -91,7 +91,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .say li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
 .say li q{quotes:"“" "”"}
 .say li q::before,.say li q::after{color:var(--ink3)}
-.cp{font:700 12px Manrope,sans-serif;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink2);min-height:32px;white-space:nowrap}
+.cp{font:700 12px Montserrat,sans-serif;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink2);min-height:32px;white-space:nowrap}
 .cp:hover{border-color:var(--ink3)}
 .dash{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:800;font-size:14px;color:var(--pos);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
 .legal{font-size:12px;color:var(--ink3);margin:12px 0 4px;max-width:90em}
@@ -120,7 +120,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .why li{margin:0 0 6px}
 .why a{color:var(--pos)}
 .mode{display:flex;border:1px solid var(--line-d);border-radius:10px;overflow:hidden}
-.mode button{background:none;border:0;color:var(--mute);font:700 13px Manrope,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
+.mode button{background:none;border:0;color:var(--mute);font:700 13px Montserrat,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
 .mode button.on{background:#fff;color:var(--navy)}
 .vistas button[disabled]{cursor:default}
 .vistas button:not(.on):hover{color:#fff}
@@ -128,7 +128,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .simh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
 .simh h2{margin:0;font-size:19px;font-weight:800}
 .plz{display:flex;gap:14px;flex-wrap:wrap}
-.plz button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink3);font-weight:700;font-size:13.5px;padding:6px 0;cursor:pointer;min-height:34px}
+.plz button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink3);font-weight:700;font-size:13.5px;padding:6px 0;cursor:pointer;min-height:40px}
 .plz button.on{color:var(--ink);border-bottom-color:var(--ink)}
 .esc{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:10px}
 .esc .l{font-size:13.5px;color:var(--ink2);font-weight:600}
@@ -181,7 +181,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:#e6f1f8;color:#005a8c;margin-right:6px}
 .tag.pas{background:#fdf0e6;color:#9a4300}
 .lctl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 2px;font-size:12.5px;color:var(--mute)}
-.lctl button{background:none;border:0;color:var(--mute);font:700 12.5px Manrope,sans-serif;padding:4px 0;border-bottom:2px solid transparent;cursor:pointer;min-height:30px}
+.lctl button{background:none;border:0;color:var(--mute);font:700 12.5px Montserrat,sans-serif;padding:6px 0;border-bottom:2px solid transparent;cursor:pointer;min-height:40px}
 .lctl button.on{color:#fff;border-bottom-color:var(--acc)}
 .lctl em{font-style:normal;align-self:center;margin-right:-6px}
 .grp{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 2px;display:flex;align-items:center;gap:8px}
@@ -198,19 +198,187 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .best{border-top:2px solid var(--ink);padding-top:10px;margin-top:20px}
 .best>h3{font-size:15px!important;color:var(--ink)!important}
 .args.big li{font-size:17px;padding:10px 0 10px 24px}
-.foot{grid-column:1/-1;border-top:1px solid var(--line);padding:8px 30px;font-size:11.5px;color:var(--ink3);background:#fafbfc}
+.foot{grid-column:1/-1;border-top:1px solid var(--line);padding:6px 30px;font-size:11.5px;color:var(--ink3);background:#fafbfc}
 .empty{padding:40px 0;color:var(--ink2);font-size:16px}
+
+/* ---- Recorrido paso a paso ---- */
+.app.full{grid-template-columns:minmax(0,1fr)}
+.app.full .side{display:none}
+.app.full .main{padding:0 44px 10px;background:#fff}
+.stepw{position:sticky;top:0;background:#fff;z-index:6;border-bottom:1px solid var(--line)}
+.steps{display:flex;align-items:center;gap:0;padding:12px 0 8px;overflow-x:auto}
+.clis{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px;font-size:13px;color:var(--ink2)}
+.clis b{color:var(--navy)}
+.clis button{background:none;border:1px solid var(--line);border-radius:8px;font:700 13px Montserrat,sans-serif;color:var(--avalr);padding:6px 12px;min-height:36px;cursor:pointer}
+.clis button:hover{border-color:var(--avalr)}
+.steps i{flex:1 1 18px;min-width:14px;height:2px;background:var(--line);margin:0 10px}
+.steps button{display:flex;align-items:center;gap:8px;background:none;border:0;font:700 13.5px Montserrat,sans-serif;color:var(--ink3);cursor:pointer;white-space:nowrap;padding:4px 0;min-height:34px}
+.steps button b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;color:var(--ink3)}
+.steps button.done{color:var(--ink2)}.steps button.done b{background:var(--navy);border-color:var(--navy);color:#fff}
+.steps button.on{color:var(--navy)}.steps button.on b{background:var(--avalr);border-color:var(--avalr);color:#fff}
+.steps button:disabled{opacity:.45;cursor:default}
+.scr{padding:18px 0 6px}
+.scr h1{font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0 0 6px;color:var(--navy);max-width:28em}
+.intro{font-size:16px;color:var(--ink2);margin:0 0 16px;max-width:52em}
+.scr h4{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.navb{display:flex;justify-content:space-between;align-items:center;margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--aval);color:#fff;border:0;border-radius:12px;font:800 15.5px Montserrat,sans-serif;padding:13px 22px;cursor:pointer;min-height:48px}
+.go:hover{background:#2336b0}.go span{font-size:18px}
+.back{background:none;border:0;font:700 14px Montserrat,sans-serif;color:var(--ink2);cursor:pointer;padding:10px 0;min-height:44px}
+.back:hover{color:var(--navy)}
+/* paso 1 */
+.perfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perfs button{position:relative;text-align:left;background:#fff;border:0;border-right:1px solid var(--line);padding:22px 24px 22px 26px;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-family:inherit;color:var(--ink)}
+.perfs button:last-child{border-right:0}
+.perfs button::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c);opacity:.35}
+.perfs button.on{background:#EFF8FF}.perfs button.on::before{opacity:1;height:7px}
+.perfs strong{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.perfs span{font-size:16px;color:var(--ink)}.perfs small{font-size:13.5px;color:var(--ink3)}
+.perfs .dot{width:14px;height:14px;border-radius:50%;border:3px solid var(--c)}
+.perfs button.on .dot{background:var(--c)}
+.nos{margin-top:22px;max-width:720px}
+.links{list-style:none;margin:0;padding:0}
+.links li{padding:8px 0;border-bottom:1px solid var(--line)}
+.links a{font-weight:800;color:var(--aval);text-decoration:none;font-size:15px}
+.links a:hover{text-decoration:underline}
+.links span{display:block;font-size:13px;color:var(--ink3)}
+.rapida summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--navy);padding:6px 0}
+.rapida summary small{font-weight:600;color:var(--ink3);margin-left:6px}
+.scr .q h3{color:var(--ink);font-size:15px}
+.scr .opts button{color:var(--ink3)}
+.scr .opts button.on{color:var(--navy);border-bottom-color:var(--avalr)}
+.scr .opts button:hover{color:var(--navy)}
+/* paso 2 */
+.c3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.8fr);gap:40px;margin-top:10px}
+.scr .monto{border-bottom-color:var(--line)}
+.scr .monto span{color:var(--ink3)}
+.scr .monto input{color:var(--navy);font-size:36px}
+.scr .quick button{color:var(--ink3)}.scr .quick button.on,.scr .quick button:hover{color:var(--navy)}
+.scr .opts.col button{border-bottom:1px solid var(--line);border-left:3px solid transparent;color:var(--ink);font-size:15px;padding:10px 0 10px 12px}
+.scr .opts.col button small{color:var(--ink3)}
+.scr .opts.col button.on{border-left-color:var(--avalr);background:#EFF8FF;border-bottom-color:var(--line)}
+/* paso 3 */
+.lctl.dark{color:var(--ink3);margin-bottom:10px;align-items:center}
+.lctl.dark button{color:var(--ink3)}.lctl.dark button.on{color:var(--navy);border-bottom-color:var(--avalr)}
+.lctl .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.lctl label{margin-left:auto;font-weight:700}
+.lctl select{font:700 13px Montserrat,sans-serif;border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin-left:4px;color:var(--ink)}
+.ftab{border-top:2px solid var(--navy)}
+.fh2,.fr{display:grid;grid-template-columns:minmax(220px,2.2fr) 1fr 1.2fr 1.2fr .9fr 60px;gap:14px;align-items:center}
+.fh2{font-size:12px;font-weight:700;color:var(--ink3);padding:8px 0 8px 18px;border-bottom:1px solid var(--line)}
+.fr{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 0 12px 18px;cursor:pointer;font:600 14px Montserrat,sans-serif;color:var(--ink);position:relative}
+.fr::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--c)}
+.fr:hover{background:#EFF8FF}.fr.fuera{opacity:.55}
+.fr .nm b{display:block;font-size:17px;font-weight:800}.fr .nm small{font-size:12.5px;color:var(--ink3)}
+.fr .big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.fr .ar{color:var(--aval);font-weight:800}
+/* paso 4 */
+.fh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px;align-items:end;padding-bottom:6px}
+.fh .fn{margin:6px 0 0;color:var(--navy)}
+.fh .facts{margin:0}
+.caps{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:14px 0 0}
+.caps button{background:none;border:0;border-bottom:3px solid transparent;font:800 14.5px Montserrat,sans-serif;color:var(--ink3);padding:10px 0;cursor:pointer;min-height:42px;display:flex;align-items:center;gap:6px}
+.caps button.on{color:var(--navy);border-bottom-color:var(--avalr)}
+.caps button:hover{color:var(--navy)}
+.caps em{font-style:normal;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.cap{padding-top:18px}
+.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.c2.w{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.c2.inv{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:16px}
+.pts{list-style:none;margin:0;padding:0}
+.pts li{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.pts li>b{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.05;font-variant-numeric:tabular-nums}
+.pts strong{display:block;font-size:15px;font-weight:800}
+.pts span{font-size:14px;color:var(--ink2)}
+.c1 .pts{columns:2;column-gap:44px}.c1 .pts li{break-inside:avoid}
+.sub{margin:-4px 0 8px;font-size:13.5px;color:var(--ink2)}
+#g{height:260px}
+.lead2{font-size:16px;margin:0 0 12px;max-width:60em}
+.mini{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini>div{flex:1 1 180px;padding:10px 18px 10px 0;margin-right:18px;border-right:1px solid var(--line)}
+.mini>div:last-child{border-right:0}
+.mini span,.stats span{display:block;font-size:12px;color:var(--ink3);font-weight:700}
+.mini b{display:block;font-size:20px;font-weight:800;color:var(--navy)}
+.mini small,.stats small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.3}
+.dimsel{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.dimsel button{background:none;border:0;border-bottom:2px solid transparent;font:700 13.5px Montserrat,sans-serif;color:var(--ink3);padding:6px 0;cursor:pointer;min-height:40px}
+.dimsel button.on{color:var(--navy);border-bottom-color:var(--navy)}
+.tm{position:relative;height:330px;width:100%}
+.tm div{position:absolute;box-sizing:border-box;border:2px solid #fff;padding:6px 7px;overflow:hidden;font-size:12.5px;line-height:1.2}
+.tm div b{display:block;font-weight:800}
+.ct{width:100%;border-collapse:collapse;font-size:13.5px}
+.ct th{font-size:12px;color:var(--ink3);font-weight:700;text-align:right;padding:6px 0;border-bottom:2px solid var(--navy)}
+.ct th:first-child,.ct td:first-child{text-align:left}
+.ct td{padding:7px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.ct td:first-child{font-weight:700;padding-right:10px}
+.ct td.m{color:var(--ink2);padding-left:10px;white-space:nowrap}
+.ct td.p{font-weight:800;padding-left:10px}
+.ct td.d{font-size:12px;font-weight:800;padding-left:10px;white-space:nowrap;color:var(--ink3)}
+.ct td.up{color:var(--up)}.ct td.dn{color:var(--dn)}.ct td.nv{color:var(--aval)}
+.call{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--avalr);background:#f8eef0;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy);border-bottom:1px solid var(--line);margin-bottom:18px}
+.stats>div{padding:12px 16px 12px 0;border-right:1px solid var(--line)}
+.stats>div+div{padding-left:16px}.stats>div:last-child{border-right:0}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.15}
+.stats b.neg{color:var(--neg)}
+.chk,.warn{list-style:none;margin:0;padding:0}
+.chk li,.warn li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;font-size:14.5px}
+.chk li::before{content:"✓";position:absolute;left:2px;top:8px;color:var(--pos);font-weight:800}
+.warn li::before{content:"!";position:absolute;left:5px;top:8px;color:var(--neg);font-weight:800}
+.ref span small{display:block;color:var(--ink3);font-size:11.5px}
+.ref b.me{color:var(--pos)}
+.puesto{display:flex;align-items:baseline;gap:12px}
+.puesto b{font-size:46px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.puesto span{font-size:14px;color:var(--ink2)}
+.strip{position:relative;height:30px;margin-top:6px}
+.strip .ln{position:absolute;left:2%;right:2%;top:14px;height:2px;background:var(--line)}
+.strip .pt{position:absolute;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#9aa6b8;opacity:.5}
+.strip .md{position:absolute;top:0;width:2px;height:30px;margin-left:-1px;background:var(--ink2)}
+.strip .yo{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#0072B2;border:3px solid #fff;box-shadow:0 0 0 1px #0072B2}
+.stripl{position:relative;height:38px;font-size:12.5px;font-weight:800;margin:4px 0 10px}
+.stripl span{position:absolute;transform:translateX(-50%);white-space:nowrap;color:var(--ink2)}
+.qa{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:36px}
+.qs2 button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;font:700 15px Montserrat,sans-serif;color:var(--ink2);padding:11px 0 11px 12px;cursor:pointer;min-height:44px}
+.qs2 button.on{color:var(--navy);border-left-color:var(--avalr);background:#EFF8FF}
+.ans .qq{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-bottom:10px}
+.ans .qq::before{content:"“"}.ans .qq::after{content:"”"}
+.ans p{font-size:17px;line-height:1.5;margin:0 0 12px;max-width:40em}
+/* paso 5 */
+.wfs{margin-top:12px}
+.wf{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr) 170px;grid-template-rows:auto auto;gap:2px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.wf .l{font-size:14px;font-weight:700}
+.wf .tr{position:relative;height:22px;background:#f1f4f8}
+.wf .tr i{position:absolute;top:0;bottom:0}
+.wf i.base{background:var(--navy)}.wf i.pos{background:var(--pos)}.wf i.neg,.wf i.menos{background:var(--neg)}
+.wf b{font-size:19px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.wf b.pos{color:var(--pos)}.wf b.menos,.wf b.neg{color:var(--neg)}
+.wf small{grid-column:2/4;font-size:12.5px;color:var(--ink3)}
+.wf.tot{border-top:2px solid var(--navy);border-bottom:0;margin-top:4px}
+.wf.tot .l{font-size:16px;font-weight:800;color:var(--navy)}
+.wf.tot b{font-size:28px;color:var(--navy)}
+.escs.mini2{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.escs.mini2 .es{padding:8px 10px 8px 0}
+.escs.mini2 span{display:block;font-size:12px;color:var(--ink3);font-weight:700}
+.escs.mini2 b{font-size:18px;font-weight:800}.escs.mini2 b.neg{color:var(--neg)}
+.escs.mini2 .tip b{color:var(--navy)}
+.why2 .chk li{font-size:14px}
+.say li q{font-size:15.5px}
+.cli .pts li>b{font-size:34px}.cli .pts strong{font-size:18px}.cli .pts span{font-size:16px}
+.cli .ans p{font-size:19px}
+@media(max-width:1000px){.c2,.c2.w,.c2.inv,.nos,.c3,.qa,.fh{grid-template-columns:1fr;gap:20px}.stats{grid-template-columns:repeat(2,1fr)}.app.full .main{padding:0 18px 10px}.scr h1{font-size:26px}}
+@media(max-width:700px){.perfs{grid-template-columns:1fr}.perfs button{border-right:0;border-bottom:1px solid var(--line)}.fh2{display:none}.fr{grid-template-columns:1fr auto;gap:2px 10px}.fr>span:nth-child(n+3){font-size:12.5px;color:var(--ink3)}.fr .ar{display:none}.c1 .pts{columns:1}.steps button{font-size:0;gap:0}.steps button b{font-size:13px}}
+.foot summary{cursor:pointer;list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot summary span{color:var(--aval);font-weight:700;margin-left:6px}.foot details[open] summary{white-space:normal}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
   <div class="top">
     <div class="brand">Guía del asesor · Fondos del Grupo Aval<small id="meta"></small></div>
     <nav class="mode vistas"><button id="todash">Dashboard</button><button class="on" disabled>Guía del asesor</button></nav>
     <div class="mode" id="mode" title="El modo cliente oculta las notas internas para mostrarle la pantalla al cliente"><button data-m="asesor">Asesor</button><button data-m="cliente">Cliente</button></div>
     <nav class="tabs" id="tabs">
-      <button data-v="rec" class="on">Recomendar a un cliente</button>
+      <button data-v="rec" class="on">Atender a un cliente</button>
       <button data-v="cmp">Comparar fondos</button>
       <button data-v="calc">Cómo se calcula</button>
     </nav>
@@ -225,6 +393,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NIV = D.riesgos;                                   // Conservador, Moderado, Mayor riesgo
 const COL = {"Conservador":"#0072B2","Moderado":"#E69F00","Mayor riesgo":"#CC79A7"};
+const SOFT = {"Conservador":"#56B4E9","Moderado":"#F0C04A","Mayor riesgo":"#E3A6C8"};
 const pct = (v,d=1) => v==null||!isFinite(v) ? '–' : (v*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
 const pesos = v => v==null ? '–' : '$'+Math.round(v).toLocaleString('es-CO');
 const corto = v => v>=1e9 ? '$'+(v/1e9).toLocaleString('es-CO',{maximumFractionDigits:1})+' mil millones' : v>=1e6 ? '$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+(v===1e6?' millón':' millones') : pesos(v);
@@ -289,7 +458,7 @@ const ENC = [
   ['¿Qué es lo más importante para usted?', ['Que no baje','Un equilibrio','Que crezca lo más posible']],
 ];
 const perfilEnc = e => Math.min(e[0], Math.round((e[0]+e[1]+e[2])/3));
-let S = {v:'rec', h:0, t:0, enc:[0,0,0], monto:1000000, id:null, ind:'r1', modo:'asesor', plazo:null, cmp:[], lista:'perfil', fr:'Todos', orden:'r1'};
+let S = {paso:'perfil', cap:'mejor', dim:null, obj:0, rapida:false, v:'rec', h:0, t:0, enc:[0,0,0], monto:1000000, id:null, ind:'r1', modo:'asesor', plazo:null, cmp:[], lista:'perfil', fr:'Todos', orden:'r1'};
 try { Object.assign(S, JSON.parse(localStorage.getItem('fic_asesor')||'{}')); } catch(e) {}
 try { const s = localStorage.getItem('fic_fondo'); if (s && !S.id) S.id = s; } catch(e) {}
 const guardar = () => { try { localStorage.setItem('fic_asesor', JSON.stringify(S)); if (S.id) localStorage.setItem('fic_fondo', S.id); } catch(e) {} };
@@ -301,6 +470,7 @@ function candidatos(){
     if (cerradoSinInfo(f)) continue;
     if (!H[S.h].ok(f)) continue;
     if (NIV.indexOf(nivel(f)) > T[S.t].max) continue;
+    if (S.plazo && f.p && f.p.pacto_dias!=null && f.p.pacto_dias > S.plazo*30.5) continue;
     if (f.p && f.p.minimo_cop!=null && f.p.minimo_cop > S.monto){ caro.push(f); continue; }
     ok.push(f);
   }
@@ -312,46 +482,42 @@ function candidatos(){
 }
 
 /* ---------- Argumentos y frases ---------- */
+const anios = f => f.p?.inicio ? Math.floor((new Date(D.fecha) - new Date(f.p.inicio))/(365.25*864e5)) : null;
 function argumentos(f){
   const a = [], w = [], p = f.p || {}, v = ventanas(f);
   const pares = D.fondos.filter(x=>x.riesgo===f.riesgo && x.r1!=null).sort((x,y)=>y.r1-x.r1);
   const k = pares.findIndex(x=>x.id===f.id)+1;
-  const r = retiro(f);
-  if (r.t==='A la vista') a.push(`<b>Liquidez:</b> ${p.preaviso ? `retira con aviso de ${esc(p.preaviso)}` : 'puede retirar su dinero cualquier día'}, sin penalidad.`);
-  if (p.minimo_cop!=null && p.minimo_cop<=200000) a.push(`<b>Entrada baja:</b> se invierte desde ${esc(minTxt(f))}.`);
-  if (k && k<=3 && pares.length>=4) a.push(`<b>Rentabilidad:</b> es el n.º ${k} de ${pares.length} fondos de riesgo ${esc(f.riesgo.toLowerCase())} del grupo en el último año (${pct(f.r1)}).`);
-  if (v && v.share>=0.9 && v.n>=24) a.push(`<b>Constancia:</b> ganó en ${Math.round(v.share*10)} de cada 10 periodos de 12 meses desde ${v.desde}.`);
-  if (/AAA/.test(p.calificacion||'')) a.push(`<b>Calificación ${esc(p.calificacion)}:</b> AAA es la nota más alta de calidad crediticia del portafolio.`);
-  const anios = p.inicio ? Math.floor((new Date(D.fecha) - new Date(p.inicio))/(365.25*864e5)) : null;
-  if (anios>=10) a.push(`<b>Trayectoria:</b> lleva ${anios} años en el mercado.`);
-  if (f.inv>=10000) a.push(`<b>Confianza:</b> lo usan ${f.inv.toLocaleString('es-CO')} inversionistas y administra ${corto(f.valor*1e6)}.`);
+  const r = retiro(f), ay = anios(f);
+  if (r.t==='A la vista') a.push({v: p.preaviso ? p.preaviso : 'Diaria', t:'Liquidez', s: p.preaviso ? `de aviso para retirar, sin penalidad` : 'retira cualquier día, sin penalidad'});
+  if (v && v.share>=0.9 && v.n>=24) a.push({v:`${Math.round(v.share*10)} de 10`, t:'Constancia', s:`periodos de 12 meses con ganancia desde ${v.desde}`});
+  if (k && k<=3 && pares.length>=4) a.push({v:`N.º ${k} de ${pares.length}`, t:'Rentabilidad', s:`en el último año entre los fondos Aval de su mismo riesgo (${pct(f.r1)})`});
+  if (p.minimo_cop!=null && p.minimo_cop<=200000) a.push({v:minTxt(f), t:'Entrada baja', s:'monto mínimo para empezar'});
+  if (/AAA/.test(p.calificacion||'')) a.push({v:'AAA', t:'Calificación', s:`la nota más alta de calidad crediticia (${p.calificacion})`});
+  if (ay>=10) a.push({v:`${ay} años`, t:'Trayectoria', s:`en el mercado desde ${p.inicio.slice(0,4)}`});
+  if (f.inv>=10000) a.push({v:f.inv.toLocaleString('es-CO'), t:'Inversionistas', s:`confían en él · administra ${corto(f.valor*1e6)}`});
   const g = parseFloat((p.gastos||'').replace(',','.'));
-  if (g && g<=1.2) a.push(`<b>Bajo costo:</b> gastos totales de ${esc(p.gastos)} al año.`);
-  if (p.invierte_en) a.push(`<b>En qué invierte:</b> ${esc(p.invierte_en)}.`);
-  // Advertencias
-  if (p.pacto && !/bolsa/i.test(p.pacto)) w.push(/cerrado/i.test(p.pacto) ? `<b>Fondo cerrado:</b> el dinero no se puede retirar cuando se quiera.` : `<b>Pacto de ${esc(p.pacto)}:</b> si retira antes paga sanción${p.sancion?` (${esc(p.sancion)})`:''}.`);
-  if (v && v.peor[1]<0) w.push(`<b>Puede perder:</b> su peor periodo de 12 meses fue ${pct(v.peor[1])} (terminado en ${mes(v.peor[0])}).`);
-  if (p.nivel_reglamento && p.nivel_reglamento!==f.riesgo) w.push(`<b>Perfil:</b> por su volatilidad aquí sale como ${esc(f.riesgo.toLowerCase())}, pero la ficha lo describe como “${esc(p.perfil_reglamento)}”. Para el perfilamiento formal use el de la ficha.`);
-  if (p.minimo_cop>=10e6) w.push(`<b>Monto:</b> pide mínimo ${esc(minTxt(f))}.`);
-  if (/bursátil/i.test(p.tipo_fic||'')) w.push(`<b>Fondo bursátil:</b> se compra en bolsa con una comisionista; su precio cambia todos los días.`);
-  return {a, w};
+  if (g && g<=1.2) a.push({v:p.gastos, t:'Bajo costo', s:'gastos totales al año'});
+  // Advertencias (solo asesor)
+  if (p.pacto && !/bolsa/i.test(p.pacto)) w.push(/cerrado/i.test(p.pacto) ? `Fondo cerrado: el dinero no se puede retirar cuando se quiera.` : `Pacto de ${p.pacto}: si retira antes paga sanción${p.sancion?` (${p.sancion})`:''}.`);
+  if (v && v.peor[1]<0) w.push(`Puede perder: su peor periodo de 12 meses fue ${pct(v.peor[1])}.`);
+  if (p.nivel_reglamento && p.nivel_reglamento!==f.riesgo) w.push(`La ficha lo describe como “${p.perfil_reglamento}”; para el perfilamiento formal use ese.`);
+  if (/bursátil/i.test(p.tipo_fic||'')) w.push(`Se compra en bolsa con una comisionista; su precio cambia todos los días.`);
+  return {a: a.slice(0,6), w};
 }
 function frases(f){
   const out = [], p = f.p||{}, v = ventanas(f);
   const n5 = hoySi(f,5), n3 = hoySi(f,3);
-  if (n5) out.push(`Si hace 5 años hubiera puesto $1.000.000 en ${f.nombre}, hoy tendría ${pesos(n5)}, ya descontada la comisión del fondo.`);
-  else if (n3) out.push(`Si hace 3 años hubiera puesto $1.000.000 en ${f.nombre}, hoy tendría ${pesos(n3)}, ya descontada la comisión del fondo.`);
-  if (f.r1!=null) out.push(`En el último año el fondo rentó ${pct(f.r1,2)} efectivo anual. Con $10.000.000 eso habría sido cerca de ${pesos(1e7*f.r1)} en un año, antes de impuestos.`);
+  if (n5) out.push(`Si hace 5 años hubiera puesto $1.000.000 aquí, hoy tendría ${pesos(n5)}, ya descontada la comisión.`);
+  else if (n3) out.push(`Si hace 3 años hubiera puesto $1.000.000 aquí, hoy tendría ${pesos(n3)}, ya descontada la comisión.`);
+  if (f.r1!=null) out.push(`En el último año rentó ${pct(f.r1,2)}. Con $10.000.000 eso son cerca de ${pesos(1e7*f.r1)} en un año.`);
   if (v && v.n>=12){
     const k = Math.round(v.share*10);
-    out.push(k>=10 ? `Desde ${v.desde}, cada periodo de 12 meses terminó en ganancia: lo menos que dio fue ${pct(v.peor[1])} y lo más ${pct(v.mejor[1])}.`
-                   : `Desde ${v.desde}, ${k} de cada 10 periodos de 12 meses terminaron en ganancia. El peor fue ${pct(v.peor[1])} y el mejor ${pct(v.mejor[1])}; por eso conviene pensarlo a plazo.`);
+    out.push(k>=10 ? `Desde ${v.desde}, cada periodo de 12 meses terminó en ganancia.` : `Desde ${v.desde}, ${k} de cada 10 periodos de 12 meses terminaron en ganancia; por eso conviene pensarlo a plazo.`);
   }
   const r = retiro(f);
-  if (r.t==='A la vista') out.push(p.preaviso ? `Usted puede sacar su dinero cuando lo necesite, avisando con ${p.preaviso} de anticipación.` : 'Usted puede sacar su dinero el día que lo necesite, sin penalidad.');
-  else if (p.pacto && !/cerrado|bolsa/i.test(p.pacto)) out.push(`El dinero queda comprometido ${p.pacto}; a cambio, el fondo puede invertir en títulos de más plazo que suelen pagar más.`);
-  if (p.minimo && p.gastos) out.push(`Puede empezar con ${minTxt(f)}. El costo total del fondo es ${p.gastos} al año y ya está descontado de la rentabilidad que le acabo de mostrar.`);
-  return out;
+  if (r.t==='A la vista') out.push(p.preaviso ? `Puede sacar su dinero cuando lo necesite, avisando con ${p.preaviso}.` : 'Puede sacar su dinero el día que lo necesite, sin penalidad.');
+  else if (p.pacto && !/cerrado|bolsa/i.test(p.pacto)) out.push(`El dinero queda comprometido ${p.pacto}; a cambio, el fondo invierte a más plazo, que suele pagar más.`);
+  return out.slice(0,4);
 }
 
 /* ---------- Gráfica: rentabilidad de cada periodo de 12 meses ---------- */
@@ -392,63 +558,14 @@ function grafica(f){
   el.innerHTML = s;
 }
 
-/* ---------- Vistas ---------- */
+/* ---------- Lista ---------- */
 function visibles(ok){
-  let fs = S.lista==='todos' ? D.fondos.slice() : ok.slice();
+  let fs = S.lista==='todos' ? D.fondos.filter(f=>!cerradoSinInfo(f)) : ok.slice();
   if (S.fr!=='Todos') fs = fs.filter(f=>nivel(f)===S.fr);
   const k = {r1: f=>-(f.r1??-9), min: f=>f.p?.minimo_cop ?? 1e15, nom: f=>0}[S.orden];
-  return fs.sort((a,b)=>NIV.indexOf(nivel(a))-NIV.indexOf(nivel(b)) || k(a)-k(b) || a.nombre.localeCompare(b.nombre));
+  const g = S.lista==='perfil' ? f=>T[S.t].max-NIV.indexOf(nivel(f)) : f=>NIV.indexOf(nivel(f));   // primero los del riesgo del cliente
+  return fs.sort((a,b)=>g(a)-g(b) || k(a)-k(b) || a.nombre.localeCompare(b.nombre));
 }
-function lista(ok){
-  const fs = visibles(ok);
-  if (!fs.length) return '<p class="fuera">Ningún fondo cumple estas condiciones. Pruebe con un plazo más largo, un monto mayor u otro nivel de riesgo.</p>';
-  let out = '', g = null;
-  for (const f of fs){
-    const n = nivel(f);
-    if (n!==g){ g = n; out += `<div class="grp" style="color:${COL[n]}"><i style="background:${COL[n]}"></i>${esc(n)} · ${fs.filter(x=>nivel(x)===n).length}</div>`; }
-    const fuera = S.lista==='todos' && !ok.includes(f);
-    out += `<button class="row${f.id===S.id?' sel':''}" style="--c:${COL[n]}${fuera?';opacity:.6':''}" data-id="${esc(f.id)}">
-      <span class="n">${esc(f.nombre)}</span><span class="r">${pct(f.r1)}</span>
-      <span class="d">Entrada ${esc(minTxt(f))} · ${esc(retiro(f).t)}${fuera?' · no encaja con el perfil':''}</span></button>`;
-  }
-  return out;
-}
-function vistaRec(){
-  const {ok, caro} = candidatos();
-  const vis = visibles(ok);
-  if (!vis.some(f=>f.id===S.id) && vis.length) S.id = vis[0].id;
-  $('side').innerHTML = `
-    <div class="kick">Paso 1 · Perfil de riesgo</div>
-    ${ENC.map(([q,ops],k)=>`<div class="q qs"><h3>${esc(q)}</h3><div class="opts" data-k="${k}">${ops.map((o,i)=>`<button data-i="${i}" class="${S.enc[k]===i?'on':''}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
-    <div class="perfil">Resultado: <div class="opts" id="qt">${T.map((o,i)=>`<button data-i="${i}" class="${S.t===i?'on':''}" title="${esc(o.s)}">${esc(o.t)}</button>`).join('')}</div><small>${esc(T[S.t].s)}${S.t!==perfilEnc(S.enc)?' · ajustado por el asesor':''}</small></div>
-    <div class="kick" style="margin-top:22px">Paso 2 · Objetivo</div>
-    <div class="q qs"><h3>¿Para qué es el dinero?</h3><div class="opts col" id="qh">${H.map((o,i)=>`<button data-i="${i}" class="${S.h===i?'on':''}">${esc(o.t)}<small>${esc(o.s)}</small></button>`).join('')}</div></div>
-    <div class="kick" style="margin-top:22px">Paso 3 · Monto</div>
-    <div class="q qs">
-      <label class="monto"><span>$</span><input id="monto" inputmode="numeric" aria-label="Monto a invertir" value="${S.monto.toLocaleString('es-CO')}"></label>
-      <div class="quick">${[200000,1e6,5e6,20e6,100e6].map(n=>`<button data-n="${n}">${corto(n)}</button>`).join('')}</div></div>
-    <div class="kick" style="margin-top:22px">Paso 4 · Fondos</div>
-    <div class="res">
-      <div class="lctl"><em>Mostrar:</em><button data-l="perfil" class="${S.lista==='perfil'?'on':''}">Los del perfil (${ok.length})</button><button data-l="todos" class="${S.lista==='todos'?'on':''}">Todos los fondos (${D.fondos.length})</button></div>
-      <div class="lctl"><em>Riesgo:</em>${['Todos',...NIV].map(r=>`<button data-r="${esc(r)}" class="${S.fr===r?'on':''}">${esc(r)}</button>`).join('')}</div>
-      <div class="lctl"><em>Ordenar:</em>${[['r1','Rentabilidad'],['min','Monto de entrada'],['nom','Nombre']].map(([k,t])=>`<button data-o="${k}" class="${S.orden===k?'on':''}">${t}</button>`).join('')}</div>
-      ${lista(ok)}
-      ${S.lista==='perfil' && caro.length ? `<p class="fuera">Con más dinero también le servirían: ${caro.slice(0,4).map(f=>`<b>${esc(f.nombre)}</b> (desde ${esc(minTxt(f))})`).join(', ')}${caro.length>4?` y ${caro.length-4} más`:''}.</p>` : ''}
-    </div>`;
-  $('qh').querySelectorAll('button').forEach(b => b.onclick = () => { S.h = +b.dataset.i; render(); });
-  $('qt').querySelectorAll('button').forEach(b => b.onclick = () => { S.t = +b.dataset.i; render(); });
-  document.querySelectorAll('.opts[data-k] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.k; S.enc[k] = +b.dataset.i; S.t = perfilEnc(S.enc); render(); });
-  document.querySelectorAll('.quick button').forEach(b => b.onclick = () => { S.monto = +b.dataset.n; render(); });
-  const inp = $('monto');
-  inp.onchange = () => { const n = +inp.value.replace(/\D/g,''); if (n>0){ S.monto = n; render(); } };
-  inp.onkeydown = e => { if (e.key==='Enter') inp.onchange(); };
-  document.querySelectorAll('.row').forEach(b => b.onclick = () => { S.id = b.dataset.id; render(); });
-  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lista = b.dataset.l; render(); });
-  document.querySelectorAll('.lctl [data-r]').forEach(b => b.onclick = () => { S.fr = b.dataset.r; render(); });
-  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { S.orden = b.dataset.o; render(); });
-  pitch(vis.length ? fondo() : null);
-}
-
 /* ---------- Simulador, seguridad, objeciones y CDT ---------- */
 function mensual(f){                 // último valor de cada mes de la serie de $1 millón
   const m = new Map(); for (const [d,v] of (f.crec||[])) m.set(d.slice(0,7), v);
@@ -471,86 +588,12 @@ function ritmo(f){                    // rentabilidad anualizada de los últimos
 }
 const PLZ = [[6,'6 meses'],[12,'1 año'],[24,'2 años'],[36,'3 años'],[60,'5 años']];
 const plazoDef = () => S.plazo || [12,12,24,60][S.h];
-function simulador(f){
-  const m = plazoDef(), e = escenarios(f, m), lbl = PLZ.find(x=>x[0]===m)[1];
-  const head = `<div class="simh"><h2>Si invierte ${pesos(S.monto)} en ${esc(f.nombre)} durante ${lbl}</h2><div class="plz" id="plz">${PLZ.map(([k,t])=>`<button data-m="${k}" class="${k===m?'on':''}">${t}</button>`).join('')}</div></div>`;
-  if (!e) return `<div class="sim">${head}<p class="note">Este fondo no tiene historia suficiente para un periodo de ${lbl}.</p></div>`;
-  const top = Math.max(...[e.peor,e.tip,e.mejor].map(Math.abs)) || 1;
-  const fila = (t, r) => `<div class="l">${t}</div><div class="bar"><i class="${r<0?'n':''}" style="width:${Math.max(Math.abs(r)/top*100,1)}%"></i></div><div class="v">${pesos(S.monto*(1+r))}<small>${r<0?'pierde':'gana'} ${pesos(Math.abs(S.monto*r))}</small></div>`;
-  return `<div class="sim">${head}<div class="esc">${fila('Si se repite el peor periodo', e.peor)}${fila('Lo más común', e.tip)}${fila('Si se repite el mejor periodo', e.mejor)}</div>
-    <p class="note">Calculado con los ${e.n} periodos de ${lbl} desde ${e.desde}${e.perdio?`; en ${e.perdio} de ellos se perdió dinero`:'; en ninguno se perdió dinero'}. Es lo que pasó, no una promesa. Antes de impuestos y del 4x1000.</p></div>`;
-}
-function seguridad(f){
-  const p = f.p||{}; const top = f.top[0];
-  const it = [];
-  if (!/bursátil/i.test(p.tipo_fic||'')) it.push(['Su dinero no es de la fiduciaria','El fondo es un patrimonio separado: no hace parte de los bienes de Aval Fiduciaria ni responde por sus deudas.']);
-  if (p.custodio) it.push(['Los títulos los guarda un tercero',`${p.custodio} es el custodio: tiene los títulos del fondo y verifica cada operación.`]);
-  it.push(['Vigilado','Lo supervisa la Superintendencia Financiera, que publica a diario su valor y su rentabilidad.']);
-  if (/AAA/.test(p.calificacion||'')) it.push(['Calificación independiente',`${p.calificacion}: AAA es la nota más alta de calidad crediticia.`]);
-  if (top) it.push(['Repartido',`Su emisor más grande pesa ${pct(top[1])} del fondo.`]);
-  return `<div class="sec"><h3>Por qué su dinero en ${esc(f.nombre)} está protegido</h3><div class="safe">${it.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div></div>`;
-}
 function compCDT(f){                  // con qué plazo de CDT compararlo
   const R = D.ref; if (!R || !R.cdt) return null;
   const p = f.p||{};
   const k = p.pacto_dias===0 ? '90' : p.pacto_dias<=30 ? '90' : p.pacto_dias<=180 ? '180' : '360';
   return {k, cdt:R.cdt[k], r360:R.cdt['360'], ahorro:R.ahorro, rit:ritmo(f)};
 }
-function bloqueCDT(f){
-  const R = D.ref; if (!R || !R.cdt) return '';
-  const rit = ritmo(f);
-  const filas = [
-    [`${f.nombre}, último año`, f.r1, true], [`${f.nombre}, ritmo de los últimos 3 meses`, rit, true],
-    ['CDT a 90 días (promedio bancos)', R.cdt['90']], ['CDT a 180 días', R.cdt['180']], ['CDT a 360 días', R.cdt['360']],
-    ...Object.entries(R.cdt360_aval||{}).map(([b,v])=>[`CDT a 360 días ${b}`, v]),
-    ['Cuenta de ahorros (saldo promedio personas)', R.ahorro]].filter(x=>x[1]!=null);
-  const top = Math.max(...filas.map(x=>x[1]));
-  return `<div class="sec"><h3>${esc(f.nombre)} frente a un CDT y una cuenta de ahorros</h3><div class="ref">${filas.map(([t,v,me])=>`<span class="${me?'me':''}">${esc(t)}</span><div class="bar ${me?'me':''}"><i style="width:${Math.max(v/top*100,1)}%"></i></div><b>${pct(v)}</b>`).join('')}</div>
-    <p class="note">Tasas efectivas anuales de los bancos, promedio ponderado por monto del ${fecha(R.desde)} al ${fecha(R.hasta)} (Superintendencia Financiera, formato 441). El CDT paga una tasa fija pactada hoy; el fondo muestra lo que ya rentó.</p></div>`;
-}
-function bloqueMercado(f){
-  const M = f.mercado; if (!M) return '';
-  const pts = M.puntos, lo = Math.min(...pts, f.r1), hi = Math.max(...pts, f.r1);
-  const W = 1000, Hh = 74, x = v => 20 + (W-40)*(v-lo)/((hi-lo)||1);
-  const pos = M.puesto <= M.n/3 ? 'en el tercio de arriba' : M.puesto <= 2*M.n/3 ? 'en la mitad del grupo' : 'en el tercio de abajo';
-  const X = v => (x(v)/W*100).toFixed(2)+'%';
-  let s = `<div style="position:relative;height:30px;margin-top:8px" role="img" aria-label="Rentabilidad de ${M.n} fondos parecidos"><div style="position:absolute;left:2%;right:2%;top:14px;height:2px;background:#e4e8ee"></div>`;
-  pts.forEach(v => s += `<span style="position:absolute;left:${X(v)};top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#9aa6b8;opacity:.5"></span>`);
-  s += `<span style="position:absolute;left:${X(M.mediana)};top:0;width:2px;height:30px;margin-left:-1px;background:#4a5566"></span>`;
-  s += `<span style="position:absolute;left:${X(f.r1)};top:5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#0072B2;border:3px solid #fff;box-shadow:0 0 0 1px #0072B2"></span></div>`;
-  const etiquetas = `<div style="position:relative;height:36px;font-size:12.5px;font-weight:800;margin-top:4px">
-    <span style="position:absolute;left:${(x(f.r1)/W*100).toFixed(1)}%;transform:translateX(-50%);color:#0072B2;white-space:nowrap">${esc(f.nombre)} ${pct(f.r1)}</span>
-    <span style="position:absolute;top:17px;left:${(x(M.mediana)/W*100).toFixed(1)}%;transform:translateX(-50%);color:#4a5566;white-space:nowrap;font-weight:700">Mediana ${pct(M.mediana)}</span></div>`;
-  return `<div class="sec"><h3>${esc(f.nombre)} frente a fondos parecidos de otras fiduciarias · solo para el asesor</h3>
-    <p style="margin:0 0 4px;font-size:15px"><b>Puesto ${M.puesto} de ${M.n}</b> en rentabilidad del último año, ${pos}. Grupo: ${esc(M.grupo)}${/cerrad/i.test(f.p?.tipo_fic||'')?' (cerrados)':' (abiertos)'}.</p>
-    ${s}${etiquetas}
-    <div class="ref" style="margin-top:6px">${M.mejores.map(([n,a,v])=>`<span>${esc(n)}<br><small style="color:var(--ink3)">${esc(a)}</small></span><div class="bar"><i style="width:${Math.max(v/Math.max(M.mejores[0][2],f.r1)*100,1)}%"></i></div><b>${pct(v)}</b>`).join('')}
-      <span class="me">${esc(f.nombre)}</span><div class="bar me"><i style="width:${Math.max(f.r1/Math.max(M.mejores[0][2],f.r1)*100,1)}%"></i></div><b>${pct(f.r1)}</b></div>
-    <p class="note">Cada punto es un fondo del mismo tipo y nivel de riesgo (por volatilidad) de cualquier administradora, con la participación de más inversionistas. Antes de comparar con un rival, revise su plazo, monto mínimo y en qué invierte: un fondo de crédito privado o con pacto largo no es igual a uno a la vista.</p></div>`;
-}
-
-function objeciones(f){
-  const p = f.p||{}, v = ventanas(f), c = compCDT(f), r = retiro(f), top = f.top[0];
-  const pares = D.fondos.filter(x=>x.riesgo===f.riesgo && x.r1!=null).sort((x,y)=>y.r1-x.r1);
-  const k = pares.findIndex(x=>x.id===f.id)+1;
-  const o = [];
-  if (c && c.cdt!=null){
-    const alaVista = r.t==='A la vista';
-    o.push(['“¿Por qué no lo dejo en un CDT?”',
-      (c.cdt > (c.rit??f.r1) ? `Hoy un CDT a ${c.k} días paga en promedio ${pct(c.cdt)}, más que el fondo (${pct(c.rit??f.r1)} anual en los últimos meses). ` : `Hoy un CDT a ${c.k} días paga en promedio ${pct(c.cdt)} y el fondo viene rentando ${pct(c.rit??f.r1)} anual. `)
-      + (alaVista ? 'La diferencia es que en el CDT la plata queda quieta hasta el vencimiento y si la necesita antes no la puede sacar; en el fondo la retira cualquier día y se suma o se saca dinero cuando quiera. Para la plata que no va a tocar en un año, un CDT puede pagar más; para la que puede necesitar, el fondo es más flexible.'
-                  : `En el fondo, además, su dinero queda repartido entre muchos emisores en lugar de un solo banco, y después del pacto puede retirar cuando lo necesite.`)]);
-  }
-  o.push(['“¿Puedo perder plata?”', v ? (v.pos===v.n ? `Desde ${v.desde}, en ningún periodo de 12 meses este fondo perdió: lo menos que dio fue ${pct(v.peor[1])}. Sí puede tener semanas negativas, pero el resultado en el año ha sido positivo.` : `Sí puede pasar: desde ${v.desde}, ${v.n-v.pos} de ${v.n} periodos de 12 meses terminaron en pérdida y el peor fue ${pct(v.peor[1])}. Por eso es para plata que puede esperar.`) : 'El fondo tiene poca historia; muéstrele la volatilidad y explíquele que el valor de la unidad puede bajar.']);
-  o.push(['“¿Y si la fiduciaria quiebra?”', `El fondo es un patrimonio separado: su dinero no hace parte de los bienes de Aval Fiduciaria ni sirve para pagar sus deudas.${p.custodio?` Los títulos los guarda ${p.custodio}, que es otra entidad.`:''} Lo que no tiene es el seguro de depósitos de Fogafín, porque no es un depósito sino una inversión.`]);
-  o.push(['“¿Cuánto me cobran?”', `El costo total es ${p.gastos||'el de la ficha'} al año y ya está descontado: la rentabilidad que le muestro es lo que le queda. Al retirar se aplica el 4x1000 y sobre los rendimientos la retención en la fuente que fije la ley; confirme la tarifa vigente antes de dar una cifra.`]);
-  o.push(['“¿Cuándo puedo sacar la plata?”', r.t==='A la vista' ? (p.preaviso ? `Cuando quiera, avisando con ${p.preaviso}.` : 'El día que la necesite, sin penalidad.') : `${r.t}. ${r.s}.${p.sancion?` Si retira antes del pacto, la sanción es: ${p.sancion}.`:''}`]);
-  if (f.mercado){ const M=f.mercado, b=M.mejores[0];
-    o.push(['“En otro banco me ofrecen más”', `Puede ser: entre ${M.n} fondos parecidos del mercado, este va en el puesto ${M.puesto} y el que más rentó en el último año fue ${b[0]} (${b[1]}) con ${pct(b[2])}. Antes de comparar, pregunte el plazo, el monto mínimo y en qué invierte ese fondo; muchos de los que más rinden tienen pacto largo o invierten en crédito privado. Si el cliente busca lo mismo que este fondo ofrece, resalte ${r.t==='A la vista'?'la liquidez diaria, ':''}la calificación y la trayectoria.`]); }
-  if (k) o.push([`“¿Por qué este y no otro fondo?”`, `Entre los ${pares.length} fondos de riesgo ${f.riesgo.toLowerCase()} de Aval, es el n.º ${k} en rentabilidad del último año.${top?` Su mayor inversión es ${top[0]} (${pct(top[1])}).`:''} Use la pestaña “Comparar fondos” para mostrárselo junto a otros dos.`]);
-  return `<div class="sec obj"><h3>Si el cliente dice… (respuestas para ${esc(f.nombre)})</h3>${o.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
-}
-
 function caida(f){                    // peor caída desde un máximo (serie mensual) y meses hasta recuperarse
   const s = mensual(f); if (s.length<13) return null;
   let pico = s[0], peor = {dd:0};
@@ -585,82 +628,339 @@ function cambiosMes(f){
     const ch = B.map(([n,v])=>[n, v, A[n]]).map(([n,v,a])=>[n, a==null?null:v-a, v]);
     const nuevos = ch.filter(x=>x[1]==null);
     const mov = ch.filter(x=>x[1]!=null && Math.abs(x[1])>=0.005).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
-    if (nuevos.length) out.push(`Entraron a los principales emisores: ${nuevos.map(x=>`${x[0]} (${pct(x[2])})`).join(', ')}.`);
-    if (mov.length) out.push(`Cambios grandes frente a la ficha de ${mes(f.comp_corte_ant.slice(0,7))}: ${mov.map(x=>`${x[0]} ${x[1]>0?'+':''}${(x[1]*100).toLocaleString('es-CO',{maximumFractionDigits:1})} puntos`).join('; ')}.`);
+    if (nuevos.length) out.push(`Entraron entre sus mayores inversiones: ${nuevos.map(x=>`${x[0]} (${pct(x[2])})`).join(', ')}.`);
+    if (mov.length) out.push(`Cambios grandes frente a ${mes(f.comp_corte_ant.slice(0,7))}: ${mov.map(x=>`${x[0]} ${x[1]>0?'+':''}${(x[1]*100).toLocaleString('es-CO',{maximumFractionDigits:1})} puntos`).join('; ')}.`);
   }
   return out;
 }
 
-function fichaFondo(f){
-  const p = f.p||{}, r = retiro(f);
-  const anios = p.inicio ? Math.floor((new Date(D.fecha) - new Date(p.inicio))/(365.25*864e5)) : null;
-  const barras = (items, n) => { const it = (items||[]).filter(x=>x[1]>=0.001).sort((a,b)=>b[1]-a[1]).slice(0,n); const mx = it[0]?.[1]||1;
-    return it.map(([c,v])=>`<span>${esc(c)}</span><div class="bar"><i style="width:${Math.max(v/mx*100,1)}%"></i></div><b>${pct(v)}</b>`).join(''); };
-  const tipo = /^Pasiva/.test(p.gestion||'') ? 'Pasiva' : /^Activa/.test(p.gestion||'') ? 'Activa' : 'Especial';
-  const g = parseFloat((p.gastos||'').replace(',','.'))/100;
-  const comp = f.comp||{};
-  const inv = `<p>${esc(p.invierte_en||'')}.</p>${comp['Tipo de renta']?`<div class="ref mini">${barras(comp['Tipo de renta'],5)}</div>`:''}
-    ${comp['Emisor']?`<p class="note" style="margin-top:8px">Principales emisores</p><div class="ref mini">${barras(comp['Emisor'],5)}</div>`:''}
-    ${f.comp_corte?`<p class="note">Ficha técnica con corte al ${fecha(f.comp_corte)}.</p>`:''}`;
-  const filas = [
-    ['En qué invierte', inv],
-    ['Cómo se gestiona', `<p><span class="tag ${tipo==='Pasiva'?'pas':''}">Gestión ${tipo.toLowerCase()}</span> ${esc((p.gestion||'').replace(/^(Activa y muy dinámica|Activa|Pasiva|Concentrada):\s*/,''))}.</p>`],
-    ['Experiencia', `<p>${anios!=null?`<b>${anios} ${anios===1?'año':'años'}</b> en el mercado (desde ${fecha(p.inicio)}). `:''}Administra <b>${corto(f.valor*1e6)}</b> de <b>${f.inv.toLocaleString('es-CO')}</b> inversionistas.${p.calificacion&&!/Sin/.test(p.calificacion)?` Calificación ${esc(p.calificacion)}.`:''}${p.custodio?` Custodio: ${esc(p.custodio.replace(/\.$/,''))}.`:''}</p>`],
-    ['Costo', p.gastos ? `<p><b>${esc(p.gastos)} al año</b> en total${p.admin?` (comisión de administración ${esc(p.admin)} más otros gastos del fondo)`:''}. Ya está descontado de la rentabilidad.${g?` Sobre ${pesos(S.monto)} equivale a unos ${pesos(S.monto*g)} al año.`:''}</p>` : '<p>Se negocia en bolsa: el costo depende de la comisionista.</p>'],
-    ['Cuándo se puede sacar', `<p><b>${esc(r.t)}.</b> ${esc(r.s)}.${p.pacto_dias>0||/cerrado/i.test(p.pacto||'')?` Penalidad por retiro anticipado: ${esc(p.sancion||'según el reglamento')}.`:' Sin penalidad por retiro.'}${p.minimo?` Monto de entrada: <b>${esc(minTxt(f))}</b>.`:''}</p><p class="note">Aportes adicionales, retiros parciales o programados: no los informa la ficha técnica; confirmar en el reglamento del fondo.</p>`],
-    ['Riesgo en números', (()=>{ const c = caida(f), v = ventanas(f);
-      const t1 = !c ? 'Sin historia suficiente.' : c.dd===0 ? 'Desde 2016 su valor nunca bajó de un mes a otro por debajo de su máximo anterior.' :
-        `Su peor caída fue de <b>${pct(c.dd)}</b>, desde el máximo de ${mes(c.pico)} hasta ${mes(c.fondo)}. ${c.rec?`Recuperó el máximo en ${mes(c.rec)}, <b>${c.mRec} ${c.mRec===1?'mes':'meses'}</b> después del punto más bajo.`:'Aún no ha recuperado ese máximo.'}`;
-      return `<p>${t1}</p><p>${v?`Peor periodo de 12 meses: <b>${pct(v.peor[1])}</b> (${mes(v.peor[0])}). `:''}Volatilidad del último año: ${pct(f.vol,2)}.</p>`; })()],
-    ['Lo que gana de verdad', `<p>La rentabilidad mostrada (${pct(f.r1,2)}) ya es <b>neta de comisiones</b>. Antes de impuestos y del 4x1000.</p><p class="note">Frente a la inflación: no disponible por ahora; la inflación (IPC del DANE) no está en las fuentes públicas que lee la guía.</p>`],
-    ['Concentración, tasa y moneda', (()=>{ const em = ((f.comp||{})['Emisor']||[]).slice().sort((a,b)=>b[1]-a[1]);
-      const top5 = em.slice(0,5).reduce((a,x)=>a+x[1],0); const mon = (f.comp||{})['Moneda']||[];
-      const ext = mon.filter(x=>!/Peso|UVR/i.test(x[0])).reduce((a,x)=>a+x[1],0);
-      const d = +p.duracion_dias;
-      return `<p>${em.length?`Los 5 mayores emisores suman <b>${pct(top5)}</b> del fondo. `:'Sin datos de emisores. '}${mon.length?`En moneda extranjera: <b>${pct(ext)}</b>. `:''}${d?`Duración: <b>${d.toLocaleString('es-CO')} días</b> (${(d/365).toLocaleString('es-CO',{maximumFractionDigits:1})} años): ${d<180?'poca sensibilidad a cambios en las tasas de interés':d<365?'sensibilidad moderada a las tasas':'si las tasas suben, el valor puede bajar más'}.`:'Duración: no aplica o no la informa la ficha.'}</p>`; })()],
-  ];
-  return `<div class="sec ficha"><h3>Ficha de ${esc(f.nombre)}</h3>${filas.map(([t,h])=>`<div class="blk"><span>${t}</span><div>${h}</div></div>`).join('')}</div>`;
+/* ---------- Capítulos de la ficha del fondo ---------- */
+const CAPS = [
+  ['mejor','Por qué venderlo'], ['inv','En qué invierte'], ['hist','Cómo le ha ido'],
+  ['riesgo','Riesgo, costo y seguridad'], ['otros','Frente a CDT y otros fondos', true], ['obj','Si el cliente dice…', true]];
+
+function capMejor(f, cli){
+  const {a} = argumentos(f), fr = frases(f);
+  const puntos = `<ol class="pts">${a.map(x=>`<li><b>${esc(x.v)}</b><div><strong>${esc(x.t)}</strong><span>${esc(x.s)}</span></div></li>`).join('')}</ol>`;
+  if (cli) return `<div class="c1">${puntos}</div>`;
+  return `<div class="c2">
+    <div>${puntos}</div>
+    <div><h4>Cómo decírselo</h4><ol class="say">${fr.map((x,i)=>`<li><q>${esc(x)}</q><button class="cp" data-i="${i}" aria-label="Copiar frase">Copiar</button></li>`).join('')}</ol>
+      <a class="dash" href="#" id="vdash">Mostrarle ${esc(f.nombre)} en el dashboard →</a></div></div>`;
 }
 
-function pitch(f){
-  if (!f){ $('main').innerHTML = '<p class="empty">Ajuste el perfil del cliente a la izquierda para ver fondos.</p>'; return; }
-  const cli = S.modo==='cliente';
-  const p = f.p||{}, r = retiro(f), v = ventanas(f), {a, w} = argumentos(f), fr = frases(f);
-  const nv = nivel(f);
+function capHist(f){
+  const v = ventanas(f), r3 = f.r3, r5 = anualizada(f,5), y = ytd(f);
+  const est = [['Último año', pct(f.r1,2)], ['Año corrido', pct(y,2)], ['Promedio anual 3 años', pct(r3,2)], ['Promedio anual 5 años', pct(r5,2)]];
+  return `<div class="stats s4">${est.map(([t,b])=>`<div><span>${t}</span><b>${b}</b></div>`).join('')}</div>
+    <h4>Lo que ganó en cada periodo de 12 meses</h4><p class="sub">${v ? (v.pos===v.n?`Todos los periodos desde ${v.desde} terminaron en ganancia.`:`${v.pos} de ${v.n} periodos desde ${v.desde} terminaron en ganancia.`) : ''}</p><div id="g"></div>`;
+}
+
+const DIMS = ['Emisor','Tipo de renta','Activo','Calificación','Moneda'];
+const DIML = {'Emisor':'Empresa o entidad','Tipo de renta':'Tipo de inversión','Activo':'Activo','Calificación':'Calificación','Moneda':'Moneda'};
+function itemsComp(f, dim){
+  const items = ((f.comp||{})[dim]||[]).filter(x=>x[1]>=0.0005).sort((a,b)=>b[1]-a[1]);
+  const suma = items.reduce((p,x)=>p+x[1],0);
+  if (dim==='Emisor' && items.length && suma < 0.995) items.push(['Otros emisores', 1-suma]);
+  return items;
+}
+const nombreCorto = n => n.replace('Banco Bilbao Vizcaya Argentaria Colombia','BBVA Colombia').replace(/Direcci[oó]n (Del|del) Tesoro Nacional/,'Tesoro Nacional').replace(/ (S\.?A\.?|S A)$/,'');
+function capInv(f, cli){
+  const p = f.p||{};
+  const dims = DIMS.filter(d=>(f.comp||{})[d]?.length);
+  if (!dims.includes(S.dim)) S.dim = dims[0];
+  const tipo = /^Pasiva/.test(p.gestion||'') ? 'Pasiva' : /^Activa/.test(p.gestion||'') ? 'Activa' : 'Especial';
+  const gest = (p.gestion||'').replace(/^(Activa y muy dinámica|Activa|Pasiva|Concentrada):\s*/,'');
+  const em = ((f.comp||{})['Emisor']||[]).slice().sort((a,b)=>b[1]-a[1]);
+  const top5 = em.slice(0,5).reduce((a,x)=>a+x[1],0);
+  const ext = ((f.comp||{})['Moneda']||[]).filter(x=>!/Peso|UVR/i.test(x[0])).reduce((a,x)=>a+x[1],0);
+  const d = +p.duracion_dias;
+  const head = `<p class="lead2">${esc(p.invierte_en||'')}.</p>
+    <div class="mini"><div><span>Cómo se maneja</span><b>${tipo==='Activa'?'Activa: el equipo elige':tipo==='Pasiva'?'Pasiva: sigue un índice':tipo}</b><small>${esc(gest)}</small></div>
+      ${em.length?`<div><span>En sus 5 mayores inversiones</span><b>${pct(top5)}</b><small>del dinero del fondo</small></div>`:''}
+      ${(f.comp||{})['Moneda']?`<div><span>En dólares u otras monedas</span><b>${pct(ext)}</b><small>${ext>0.05?'se mueve con el precio del dólar':'casi todo en pesos'}</small></div>`:''}
+      ${d?`<div><span>Plazo promedio de lo que tiene</span><b>${d.toLocaleString('es-CO')} días</b><small>${d<180?'si suben las tasas de interés, casi no se afecta':d<365?'si suben las tasas de interés, puede bajar un poco':'si suben las tasas de interés, su valor puede bajar'}</small></div>`:''}</div>`;
+  if (!dims.length) return head + '<p class="note">Este fondo no tiene ficha técnica legible este mes.</p>';
+  const items = itemsComp(f, S.dim), A = Object.fromEntries(((f.comp_ant||{})[S.dim])||[]), conAnt = !!(f.comp_corte_ant && (f.comp_ant||{})[S.dim]);
+  const delta = (n,v) => !conAnt || n==='Otros emisores' ? ['',''] : A[n]==null ? ['nuevo','nv'] : Math.abs(v-A[n])>=0.0005 ? [`${v-A[n]>0?'▲':'▼'} ${(Math.abs(v-A[n])*100).toLocaleString('es-CO',{maximumFractionDigits:1})} puntos`, v-A[n]>0?'up':'dn'] : ['=',''];
+  const cm = cli ? [] : cambiosMes(f);
+  return `${head}
+    <div class="c2 inv">
+      <div><div class="dimsel" id="dimsel">${dims.map(x=>`<button data-d="${x}" class="${x===S.dim?'on':''}">${DIML[x]}</button>`).join('')}</div>
+        <div id="tm" class="tm" role="img" aria-label="Mapa de en qué invierte ${esc(f.nombre)}"></div>
+        <p class="note">Ficha técnica al ${fecha(f.comp_corte)}.${conAnt?` Cambios frente a la del ${fecha(f.comp_corte_ant)}.`:''}</p></div>
+      <div>${cm.length?`<p class="call"><b>Para volver a llamar al cliente:</b> ${esc(cm.join(' '))}</p>`:''}
+        <table class="ct"><thead><tr><th>${DIML[S.dim]}</th><th>Dinero</th><th>%</th><th>${conAnt?'Cambio':''}</th></tr></thead><tbody>
+        ${items.map(([n,v])=>{ const [t,c] = delta(n,v); return `<tr><td>${esc(nombreCorto(n))}</td><td class="m">${corto(v*f.valor*1e6)}</td><td class="p">${pct(v)}</td><td class="d ${c}">${t}</td></tr>`; }).join('')}
+        </tbody></table></div></div>`;
+}
+function treemap(f){
+  const el = $('tm'); if (!el) return;
+  const items = itemsComp(f, S.dim); if (!items.length) return;
+  const W = el.clientWidth || 500, Hh = el.clientHeight || 320, tot = items.reduce((a,x)=>a+x[1],0);
+  let rest = items.map(([n,v],i)=>({n, v, i, a: v/tot*W*Hh})), x = 0, y = 0, w = W, h = Hh; const out = [];
+  while (rest.length){
+    const s2 = Math.min(w,h); const worst = r => { const s = r.reduce((a,b)=>a+b.a,0), mx = Math.max(...r.map(z=>z.a)), mn = Math.min(...r.map(z=>z.a)); return Math.max(s2*s2*mx/(s*s), s*s/(s2*s2*mn)); };
+    let row = [rest[0]], i = 1;
+    while (i<rest.length && worst([...row, rest[i]]) <= worst(row)){ row.push(rest[i]); i++; }
+    const s = row.reduce((a,b)=>a+b.a,0);
+    if (w>=h){ const cw = s/h; let cy = y; for (const r of row){ const rh = r.a/cw; out.push({...r, x, y:cy, w:cw, h:rh}); cy += rh; } x += cw; w -= cw; }
+    else { const rh = s/w; let cx = x; for (const r of row){ const rw = r.a/rh; out.push({...r, x:cx, y, w:rw, h:rh}); cx += rw; } y += rh; h -= rh; }
+    rest = rest.slice(row.length);
+  }
+  const c = COL[f.riesgo], sc = SOFT[f.riesgo];
+  el.innerHTML = out.map(r => { const otros = r.n==='Otros emisores';
+    const bg = otros ? '#e4e8ee' : r.i===0 ? c : r.i<3 ? sc : c+'55';
+    const fg = r.i===0 && !otros ? '#fff' : '#121a26';
+    const big = r.w>70 && r.h>40, mid = r.w>44 && r.h>22;
+    return `<div style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${bg};color:${fg}" title="${esc(r.n)}: ${pct(r.v)}">${big?`<b>${esc(nombreCorto(r.n))}</b><span>${pct(r.v)}</span>`:mid?`<span>${pct(r.v,0)}</span>`:''}</div>`; }).join('');
+}
+
+function capRiesgo(f, cli){
+  const p = f.p||{}, r = retiro(f), c = caida(f), v = ventanas(f), {w} = argumentos(f);
+  const g = parseFloat((p.gastos||'').replace(',','.'))/100;
+  const est = [
+    ['Peor caída', !c ? '–' : c.dd===0 ? '0 %' : pct(c.dd), !c ? 'sin historia suficiente' : c.dd===0 ? 'nunca bajó de su máximo mes a mes' : c.rec ? `se recuperó en ${c.mRec} ${c.mRec===1?'mes':'meses'} (${mes(c.fondo)})` : `desde ${mes(c.pico)}; aún no se recupera`, c && c.dd<0],
+    ['Peor año', v ? pct(v.peor[1]) : '–', v ? `12 meses a ${mes(v.peor[0])}` : '', v && v.peor[1]<0],
+    ['Costo al año', p.gastos||'En bolsa', g ? `≈ ${pesos(S.monto*g)} sobre ${pesos(S.monto)}; ya descontado` : 'según la comisionista'],
+    ['Retiro', r.t, p.pacto_dias>0||/cerrado/i.test(p.pacto||'') ? `antes: ${p.sancion||'según reglamento'}` : r.s],
+  ];
+  const seg = [];
+  if (!/bursátil/i.test(p.tipo_fic||'')) seg.push(['Su dinero no es de la fiduciaria','Es un patrimonio separado; no responde por sus deudas.']);
+  if (p.custodio) seg.push(['Lo guarda un tercero',`${p.custodio.replace(/\.$/,'')} custodia los títulos.`]);
+  seg.push(['Vigilado','Superintendencia Financiera; valor publicado a diario.']);
+  if (p.calificacion && !/Sin/.test(p.calificacion)) seg.push(['Calificado', `${p.calificacion}.`]);
+  const no = paraQuienNo(f);
+  return `<div class="stats">${est.map(([t,b,s,neg])=>`<div><span>${t}</span><b class="${neg?'neg':''}">${esc(b)}</b><small>${esc(s)}</small></div>`).join('')}</div>
+    <div class="c2">
+      <div><h4>Por qué su dinero está protegido</h4><ul class="chk">${seg.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul></div>
+      <div>${cli ? '' : `<h4>Advertir al cliente</h4><ul class="warn">${[...w, ...no.map(x=>'No es para '+x.charAt(0).toLowerCase()+x.slice(1))].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}</div></div>`;
+}
+
+function capOtros(f){
+  const R = D.ref, M = f.mercado, rit = ritmo(f);
+  let cdt = '';
+  if (R && R.cdt){
+    const filas = [[`${f.nombre}, último año`, f.r1, 1], [`${f.nombre}, últimos 3 meses`, rit, 1],
+      ['CDT 90 días', R.cdt['90']], ['CDT 180 días', R.cdt['180']], ['CDT 360 días', R.cdt['360']],
+      ...Object.entries(R.cdt360_aval||{}).map(([b,v])=>[`CDT 360 días ${b.replace('Banco ','')}`, v]), ['Cuenta de ahorros', R.ahorro]].filter(x=>x[1]!=null);
+    const top = Math.max(...filas.map(x=>x[1]));
+    cdt = `<h4>Frente a un CDT</h4><div class="ref">${filas.map(([t,v,me])=>`<span class="${me?'me':''}">${esc(t)}</span><div class="bar ${me?'me':''}"><i style="width:${Math.max(v/top*100,1)}%"></i></div><b class="${me?'me':''}">${pct(v)}</b>`).join('')}</div>
+      <p class="note">Tasa efectiva anual promedio de los bancos, ${fecha(R.desde)} a ${fecha(R.hasta)} (Superfinanciera). El CDT fija la tasa hoy; el fondo muestra lo que ya rentó.</p>`;
+  }
+  let mk = '<h4>Frente a otras fiduciarias</h4><p class="note">No hay suficientes fondos parecidos para comparar.</p>';
+  if (M){
+    const pts = M.puntos, lo = Math.min(...pts, f.r1), hi = Math.max(...pts, f.r1), X = v => (4 + 92*(v-lo)/((hi-lo)||1)).toFixed(2)+'%';
+    const pos = M.puesto <= M.n/3 ? 'tercio de arriba' : M.puesto <= 2*M.n/3 ? 'mitad del grupo' : 'tercio de abajo';
+    const mx = Math.max(M.mejores[0][2], f.r1);
+    mk = `<h4>Frente a otras fiduciarias</h4>
+      <div class="puesto"><b>${M.puesto}</b><span>de ${M.n} fondos parecidos<br>${pos}</span></div>
+      <div class="strip" role="img" aria-label="Rentabilidad de ${M.n} fondos parecidos"><i class="ln"></i>${pts.map(v=>`<i class="pt" style="left:${X(v)}"></i>`).join('')}<i class="md" style="left:${X(M.mediana)}"></i><i class="yo" style="left:${X(f.r1)}"></i></div>
+      <div class="stripl"><span style="left:${X(f.r1)};color:#0072B2">${esc(f.nombre)} ${pct(f.r1)}</span><span style="left:${X(M.mediana)};top:18px">Fondo del medio ${pct(M.mediana)}</span></div>
+      <div class="ref">${M.mejores.map(([n,a,v])=>`<span>${esc(n)}<small>${esc(a)}</small></span><div class="bar"><i style="width:${Math.max(v/mx*100,1)}%"></i></div><b>${pct(v)}</b>`).join('')}</div>
+      <p class="note">${esc(M.grupo)}${/cerrad/i.test(f.p?.tipo_fic||'')?', cerrados':', abiertos'}. Antes de comparar, revise plazo, monto mínimo y en qué invierte el otro fondo.</p>`;
+  }
+  return `<div class="c2">${cdt?`<div>${cdt}</div>`:''}<div>${mk}</div></div>`;
+}
+
+function capObj(f){
+  const o = objecionesLista(f); if (S.obj>=o.length) S.obj = 0;
+  return `<div class="qa"><div class="qs2">${o.map(([q],i)=>`<button data-o2="${i}" class="${i===S.obj?'on':''}">${esc(q)}</button>`).join('')}</div>
+    <div class="ans"><div class="qq">${esc(o[S.obj][0])}</div>${o[S.obj][1].map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`;
+}
+function objecionesLista(f){
+  const p = f.p||{}, v = ventanas(f), c = compCDT(f), r = retiro(f), top = f.top[0];
+  const pares = D.fondos.filter(x=>x.riesgo===f.riesgo && x.r1!=null).sort((x,y)=>y.r1-x.r1);
+  const k = pares.findIndex(x=>x.id===f.id)+1, alaVista = r.t==='A la vista', o = [];
+  if (c && c.cdt!=null){
+    const fr = c.rit??f.r1;
+    o.push(['¿Por qué no un CDT?', [`Hoy un CDT a ${c.k} días paga ${pct(c.cdt)}; el fondo viene rentando ${pct(fr)} al año.`,
+      alaVista ? 'En el CDT la plata queda quieta hasta el vencimiento. En el fondo la saca cualquier día y puede sumar o retirar cuando quiera.' : 'En el fondo su dinero queda repartido entre muchos emisores, no en un solo banco.',
+      alaVista ? 'Para plata que no tocará en un año, el CDT puede pagar más. Para la que puede necesitar, el fondo es más flexible.' : 'Después del pacto puede retirar cuando lo necesite.']]);
+  }
+  o.push(['¿Puedo perder plata?', v ? (v.pos===v.n ? [`Desde ${v.desde}, ningún periodo de 12 meses terminó en pérdida.`, `Lo menos que dio fue ${pct(v.peor[1])}. Puede haber semanas negativas, pero el año ha sido positivo.`] : [`Sí puede pasar: ${v.n-v.pos} de ${v.n} periodos de 12 meses desde ${v.desde} terminaron en pérdida.`, `El peor fue ${pct(v.peor[1])}. Por eso es para plata que puede esperar.`]) : ['El fondo tiene poca historia. Explique que el valor de la unidad puede bajar.']]);
+  o.push(['¿Y si la fiduciaria quiebra?', ['El fondo es un patrimonio separado: su dinero no es de Aval Fiduciaria ni paga sus deudas.', ...(p.custodio?[`Los títulos los guarda ${p.custodio.replace(/\.$/,'')}, otra entidad.`]:[]), 'No tiene seguro de Fogafín porque es una inversión, no un depósito.']]);
+  o.push(['¿Cuánto me cobran?', [`${p.gastos||'El costo de la ficha'} al año en total, ya descontado: la rentabilidad que ve es lo que le queda.`, 'Al retirar aplica el 4x1000 y la retención en la fuente sobre rendimientos. Confirme la tarifa vigente antes de dar una cifra.']]);
+  o.push(['¿Cuándo saco la plata?', alaVista ? [p.preaviso ? `Cuando quiera, avisando con ${p.preaviso}.` : 'El día que la necesite, sin penalidad.'] : [`${r.t}. ${r.s}.`, ...(p.sancion?[`Si retira antes: ${p.sancion}.`]:[])]]);
+  if (f.mercado){ const M = f.mercado, b = M.mejores[0];
+    o.push(['En otro banco me ofrecen más', [`Puede ser: entre ${M.n} fondos parecidos, este va ${M.puesto}.º. El que más rentó fue ${b[0]} (${b[1]}) con ${pct(b[2])}.`, 'Pregunte el plazo, el mínimo y en qué invierte: muchos de los que más rinden tienen pacto largo o crédito privado.', `Resalte ${alaVista?'la liquidez diaria, ':''}la calificación y la trayectoria.`]]); }
+  if (k) o.push(['¿Por qué este fondo?', [`Es el n.º ${k} de ${pares.length} fondos Aval de su riesgo en el último año.`, ...(top?[`Su mayor inversión es ${top[0]} (${pct(top[1])}).`]:[]), 'Use “Comparar fondos” para mostrarlo junto a otros dos.']]);
+  return o;
+}
+
+
+/* ---------- Recorrido paso a paso ---------- */
+const PASOS = [['perfil','Perfil de riesgo'], ['objetivo','Monto y objetivo'], ['fondos','Fondos recomendados'], ['fondo','El fondo'], ['proy','Proyección']];
+const ENLACES_PERFIL = [
+  ['Vinculación digital de Aval Fiduciaria', 'https://creatuinversionya.avalfiduciaria.com/creatuinversionya/datos', 'El cliente se vincula en línea y allí queda definido su perfil.'],
+  ['Formulario de vinculación, persona natural', 'https://www.avalfiduciaria.com/documents/d/global/1-formulario-vinculacion-actualizacion-datos-persona-natural-editable', 'Sección 10: perfil de riesgo del inversionista (conservador, moderado o mayor riesgo).'],
+];
+// Descuentos al retirar (referencia general; confirmar con el certificado tributario del cliente)
+const RETEFUENTE = 0.07;   // rendimientos financieros
+const GMF = 0.004;         // gravamen a los movimientos financieros (4x1000)
+
+function stepper(){
+  const k = PASOS.findIndex(p=>p[0]===S.paso);
+  const lbl = PLZ.find(x=>x[0]===plazoDef())[1];
+  const res = k>=2 ? `<div class="clis"><span>Cliente: <b>${T[S.t].t}</b> · <b>${pesos(S.monto)}</b> · retira en <b>${lbl}</b></span><button id="nuevo">Nuevo cliente</button></div>` : '';
+  return `<div class="stepw"><nav class="steps" id="steps">${PASOS.map(([id,t],i)=>`<button data-p="${id}" class="${i===k?'on':i<k?'done':''}" ${i>k+1||(i>=3&&!S.id)?'disabled':''} aria-current="${i===k?'step':'false'}"><b>${i+1}</b>${t}</button>`).join('<i></i>')}</nav>${res}</div>`;
+}
+function nav(atras, adelante, txt){
+  return `<div class="navb">${atras?`<button class="back" data-ir="${atras}">← Atrás</button>`:'<span></span>'}${adelante?`<button class="go" data-ir="${adelante}">${txt} <span>→</span></button>`:''}</div>`;
+}
+
+function pPerfil(){
+  const PERF = [
+    ['Conservador', 'Prefiere que su saldo no baje, aunque gane menos.', 'Fondos a la vista o de corto plazo, en renta fija de alta calidad.'],
+    ['Moderado', 'Acepta bajas pasajeras si a la larga gana más.', 'Fondos con algo de renta fija de más plazo o una parte en acciones.'],
+    ['Mayor riesgo', 'Busca crecer y entiende que puede perder por meses.', 'Fondos de acciones, internacionales o de largo plazo.'],
+  ];
+  return `<div class="scr">
+    <h1>¿Qué perfil de riesgo tiene el cliente?</h1>
+    <p class="intro">Use el perfil que definió el cliente con Aval Fiduciaria. Si todavía no lo tiene, envíelo primero a definirlo con el banco.</p>
+    <div class="perfs">${PERF.map(([t,a,b],i)=>`<button data-t="${i}" class="${S.t===i?'on':''}" style="--c:${COL[t]}"><span class="dot"></span><strong>${t}</strong><span>${a}</span><small>${b}</small></button>`).join('')}</div>
+    <div class="nos">
+      <div><h4>¿El cliente no conoce su perfil? Defínalo con Aval Fiduciaria</h4>
+        <ul class="links">${ENLACES_PERFIL.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a><span>${d}</span></li>`).join('')}</ul></div>
+
+    </div>
+    ${nav(null, 'objetivo', 'Siguiente: monto y objetivo')}</div>`;
+}
+
+function pObjetivo(){
+  return `<div class="scr">
+    <h1>¿Cuánto va a invertir y para qué?</h1>
+    <div class="c3">
+      <div><h4>Monto</h4>
+        <label class="monto"><span>$</span><input id="monto" inputmode="numeric" aria-label="Monto a invertir" value="${S.monto.toLocaleString('es-CO')}"></label>
+        <div class="quick">${[200000,1e6,5e6,20e6,100e6].map(n=>`<button data-n="${n}" class="${S.monto===n?'on':''}">${corto(n)}</button>`).join('')}</div></div>
+      <div><h4>¿Para qué es el dinero?</h4>
+        <div class="opts col" id="qh">${H.map((o,i)=>`<button data-i="${i}" class="${S.h===i?'on':''}">${esc(o.t)}<small>${esc(o.s)}</small></button>`).join('')}</div></div>
+      <div><h4>¿Cuándo cree que lo va a retirar?</h4>
+        <div class="opts col" id="plz2">${PLZ.map(([k,t])=>`<button data-m="${k}" class="${plazoDef()===k?'on':''}">En ${t}</button>`).join('')}</div></div>
+    </div>
+    ${nav('perfil', 'fondos', `Ver los ${candidatos().ok.length} fondos recomendados`)}</div>`;
+}
+
+function pFondos(){
+  const {ok, caro} = candidatos(), fs = visibles(ok);
+  const fila = f => { const n = nivel(f), fuera = !ok.includes(f), p = f.p||{};
+    return `<button class="fr${fuera?' fuera':''}" data-id="${esc(f.id)}" style="--c:${COL[n]}">
+      <span class="nm"><b>${esc(f.nombre)}</b><small>${esc(n)}${fuera?' · no encaja con el perfil':''}</small></span>
+      <span class="big">${pct(f.r1)}</span><span>${esc(retiro(f).t)}</span><span>${esc(minTxt(f))}</span><span>${esc(p.gastos||'–')}</span><span class="ar">Ver →</span></button>`; };
+  return `<div class="scr">
+    <h1>Fondos para un perfil ${T[S.t].t.toLowerCase()}, ${H[S.h].t.charAt(0).toLowerCase()+H[S.h].t.slice(1)}, con ${pesos(S.monto)}</h1>
+    <div class="lctl dark"><button data-l="perfil" class="${S.lista==='perfil'?'on':''}">Recomendados (${ok.length})</button><button data-l="todos" class="${S.lista==='todos'?'on':''}">Todos los fondos</button>
+      <span class="sep"></span>${['Todos',...NIV].map(r=>`<button data-r="${esc(r)}" class="${S.fr===r?'on':''}">${r==='Todos'?'Todo riesgo':esc(r)}</button>`).join('')}
+      <label>Ordenar <select id="orden">${[['r1','por rentabilidad'],['min','por monto de entrada'],['nom','por nombre']].map(([k,t])=>`<option value="${k}" ${S.orden===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="ftab"><div class="fh2"><span>Fondo</span><span>Último año</span><span>Retiro</span><span>Entrada</span><span>Costo al año</span><span></span></div>
+      ${fs.length ? fs.map(fila).join('') : '<p class="empty">Ningún fondo cumple estas condiciones. Pruebe con otro objetivo, un monto mayor o “Todos los fondos”.</p>'}</div>
+    ${S.lista==='perfil' && caro.length ? `<p class="note">Con más dinero también le servirían: ${caro.slice(0,4).map(f=>`<b>${esc(f.nombre)}</b> (desde ${esc(minTxt(f))})`).join(', ')}.</p>` : ''}
+    ${nav('objetivo', null)}</div>`;
+}
+
+function pFondo(f, cli){
+  const p = f.p||{}, r = retiro(f), nv = nivel(f);
+  const caps = CAPS.filter(c=>!(cli && c[2]));
+  if (!caps.some(c=>c[0]===S.cap)) S.cap = 'mejor';
+  const cuerpo = {mejor:capMejor, inv:capInv, hist:capHist, riesgo:capRiesgo, otros:capOtros, obj:capObj}[S.cap](f, cli);
+  return `<div class="scr">
+    <div class="fh" style="--c:${COL[nv]}">
+      <div><div class="rk"><i></i>Riesgo ${esc(nv.toLowerCase())} · ${esc(p.tipo_fic||f.tipo)}</div><div class="fn">${esc(f.nombre)}</div></div>
+      <div class="facts">
+        <div><span>Rentabilidad último año</span><b style="color:${f.r1<0?'var(--neg)':'inherit'}">${pct(f.r1,2)}</b><small>ya descontada la comisión</small></div>
+        <div><span>Retiro</span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></div>
+        <div><span>Monto mínimo</span><b>${esc(minTxt(f))}</b><small>${esc(p.participacion?('participación '+p.participacion):'')}</small></div>
+        <div><span>Costo total al año</span><b>${esc(p.gastos||'–')}</b><small>ya descontado</small></div>
+      </div>
+    </div>
+    <nav class="caps" id="caps">${caps.map(([k,t,ase])=>`<button data-c="${k}" class="${k===S.cap?'on':''}">${t}${ase?'<em>asesor</em>':''}</button>`).join('')}</nav>
+    <section class="cap">${cuerpo}</section>
+    ${nav('fondos', 'proy', 'Proyectar la inversión')}</div>`;
+}
+
+function ritmoN(f, dias){             // rentabilidad anualizada de los últimos N días
+  const c = f.crec||[]; if (c.length<3) return null;
+  const fin = c[c.length-1], tf = new Date(fin[0]);
+  let base = null; for (const q of c){ if ((tf-new Date(q[0]))/864e5 >= dias-3) base = q; else break; }
+  if (!base) return null;
+  const d = (tf-new Date(base[0]))/864e5; return Math.pow(fin[1]/base[1], 365.25/d) - 1;
+}
+function sancionPct(f){                // porcentaje de la sanción por retiro anticipado, si la ficha lo da
+  const m = /(\d+(?:[.,]\d+)?)\s*%/.exec(f.p?.sancion||''); return m ? parseFloat(m[1].replace(',','.'))/100 : null;
+}
+function pProy(f){
+  const p = f.p||{}, m = plazoDef(), lbl = PLZ.find(x=>x[0]===m)[1], anos = m/12;
+  const r6 = ritmoN(f, 182), base = r6 ?? f.r1;
+  const final = S.monto*Math.pow(1+base, anos), gan = final - S.monto;
+  const rete = Math.max(gan,0)*RETEFUENTE;
+  const antes = p.pacto_dias>0 && m*30 < p.pacto_dias, sp = antes ? sancionPct(f) : null;
+  const sancion = antes && sp ? final*sp : 0;
+  const bruto = final - rete - sancion, gmf = bruto*GMF, neto = bruto - gmf;
+  const e = escenarios(f, m);
+  const W = Math.max(final, S.monto)*1.02, X = v => (v/W*100).toFixed(2)+'%';
+  const barra = (t, desde, hasta, cls, txt, why) => `<div class="wf"><span class="l">${t}</span><div class="tr"><i class="${cls}" style="left:${X(Math.min(desde,hasta))};width:${X(Math.abs(hasta-desde))}"></i></div><b class="${cls}">${txt}</b><small>${why}</small></div>`;
+  return `<div class="scr">
+    <h1>Si ${esc(f.nombre)} rinde como en los últimos 6 meses</h1>
+    <p class="intro">En los últimos 6 meses rentó a un ritmo de <b>${pct(base,2)} al año</b>${r6==null?' (se usa el último año: no hay 6 meses de historia)':''}. Si sigue igual:</p>
+    <div class="c2 w">
+      <div>
+        <div class="plz" id="plz">${PLZ.map(([k,t])=>`<button data-m="${k}" class="${k===m?'on':''}">${t}</button>`).join('')}</div>
+        <div class="wfs">
+          ${barra('Invierte', 0, S.monto, 'base', pesos(S.monto), 'hoy')}
+          ${barra('Rendimientos', S.monto, final, gan<0?'neg':'pos', (gan<0?'−':'+')+pesos(Math.abs(gan)), `en ${lbl}, ya descontada la comisión del fondo`)}
+          ${barra('Retención en la fuente', final-rete, final, 'menos', '−'+pesos(rete), `${pct(RETEFUENTE,0)} de los rendimientos; es un anticipo del impuesto de renta`)}
+          ${antes ? barra('Sanción por retiro anticipado', final-rete-sancion, final-rete, 'menos', sp?'−'+pesos(sancion):'Aplica', sp?`retira antes del pacto de ${esc(p.pacto)}: ${esc(p.sancion)}`:`retira antes del pacto de ${esc(p.pacto)}: ${esc(p.sancion||'según el reglamento')}`) : ''}
+          ${barra('4x1000', bruto-gmf, bruto, 'menos', '−'+pesos(gmf), 'gravamen a los movimientos financieros sobre lo que retira')}
+          <div class="wf tot"><span class="l">Recibe al retirar</span><div class="tr"><i class="base" style="width:${X(neto)}"></i></div><b>${pesos(neto)}</b><small>ganancia neta ${pesos(neto-S.monto)}</small></div>
+        </div>
+      </div>
+      <div class="why2"><h4>Por qué le descuentan</h4>
+        <ul class="chk">
+          <li><b>Comisión del fondo (${esc(p.gastos||'según la ficha')} al año).</b> Ya está descontada de la rentabilidad: no se cobra aparte.</li>
+          <li><b>Retención en la fuente.</b> La fiduciaria la retiene sobre los rendimientos y la gira a la DIAN. No es un costo extra: se descuenta del impuesto de renta del cliente. Para personas naturales puede ser menor por el componente inflacionario.</li>
+          <li><b>4x1000.</b> Impuesto a los movimientos financieros: 4 pesos por cada 1.000 que se retiran.</li>
+          ${p.pacto_dias>0?`<li><b>Pacto de permanencia de ${esc(p.pacto)}.</b> Si retira antes paga la sanción del reglamento${p.sancion?`: ${esc(p.sancion)}`:''}.</li>`:''}
+        </ul>
+        ${e?`<h4>¿Y si no se comporta igual?</h4><p class="sub">Lo que pasó en ${e.n} periodos de ${lbl} desde ${e.desde}, antes de impuestos:</p>
+          <div class="escs mini2"><div class="es"><span>Peor</span><b class="${e.peor<0?'neg':''}">${pesos(S.monto*(1+e.peor))}</b></div><div class="es tip"><span>Lo más común</span><b>${pesos(S.monto*(1+e.tip))}</b></div><div class="es"><span>Mejor</span><b>${pesos(S.monto*(1+e.mejor))}</b></div></div>`:''}
+      </div>
+    </div>
+    <p class="note">Es una proyección, no una promesa: la rentabilidad cambia todos los días. Tarifas de referencia (retención ${pct(RETEFUENTE,0)} sobre rendimientos financieros y 4x1000); el valor exacto sale en el certificado tributario del cliente.</p>
+    ${nav('fondo', null)}</div>`;
+}
+
+function vistaRec(){
+  const {ok} = candidatos(), vis = visibles(ok);
+  if (!S.id || !D.fondos.some(f=>f.id===S.id)) S.id = vis[0]?.id || null;
+  if ((S.paso==='fondo' || S.paso==='proy') && !S.id) S.paso = 'fondos';
+  const f = fondo(), cli = S.modo==='cliente';
+  const cuerpo = {perfil:pPerfil, objetivo:pObjetivo, fondos:pFondos, fondo:()=>pFondo(f,cli), proy:()=>pProy(f)}[S.paso]();
   $('main').classList.toggle('cli', cli);
-  $('main').innerHTML = `
-    <div class="stick" id="stick" style="--c:${COL[nv]}"><i></i><b>${esc(f.nombre)}</b><span>${pct(f.r1,2)} último año · ${esc(r.t)} · desde ${esc(minTxt(f))} · costo ${esc(p.gastos||'–')}</span></div>
-    <div class="rk" style="--c:${COL[nv]}"><i></i>Riesgo ${esc(nv.toLowerCase())} · ${esc(p.tipo_fic||f.tipo)}</div>
-    <div class="fn">${esc(f.nombre)}</div>
-    <p class="lede">${esc(p.para_quien||'')}${p.para_quien&&p.invierte_en?'. ':''}${p.invierte_en?`Invierte en ${esc(p.invierte_en.charAt(0).toLowerCase()+p.invierte_en.slice(1))}.`:''}</p>
-    <div class="facts">
-      <div><span>Rentabilidad último año</span><b style="color:${f.r1<0?'var(--neg)':'inherit'}">${pct(f.r1,2)}</b><small>Neta, efectiva anual</small></div>
-      <div><span>Retiro</span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></div>
-      <div><span>Monto mínimo</span><b>${esc(minTxt(f))}</b><small>${cli?'':esc(p.participacion?('Participación '+p.participacion):'')}</small></div>
-      <div><span>Costo total al año</span><b>${esc(p.gastos||'–')}</b><small>Ya descontado de la rentabilidad</small></div>
-    </div>
-    <div class="sec best"><h3>Lo mejor de ${esc(f.nombre)}</h3>
-      ${cli ? `<ul class="args big">${a.map(x=>`<li>${x}</li>`).join('')}</ul>` : `<div class="cols">
-        <div><h3>Argumentos de venta</h3><ul class="args">${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-        <div><h3>Cómo decírselo al cliente</h3><ol class="say">${fr.map((x,i)=>`<li><q>${esc(x)}</q><button class="cp" data-i="${i}">Copiar</button></li>`).join('')}</ol>
-          <a class="dash" href="#" id="vdash">Mostrarle el fondo en el dashboard →</a></div></div>`}
-    </div>
-    ${simulador(f)}
-    <div class="ch"><h2>Lo que ha ganado ${esc(f.nombre)} en cada periodo de 12 meses</h2>
-      <p>${v ? `Cada barra es la rentabilidad de los 12 meses que terminan ese mes. ${v.pos===v.n?'Todos los periodos desde '+v.desde+' terminaron en ganancia.':`${v.pos} de ${v.n} periodos desde ${v.desde} terminaron en ganancia.`}` : ''}</p></div>
-    <div id="g"></div>
-    ${fichaFondo(f)}
-    ${cli ? seguridad(f) : `
-    ${(()=>{ const c = cambiosMes(f); return c.length?`<div class="sec"><h3>Cambios del mes en ${esc(f.nombre)} · tema para volver a llamar al cliente</h3><ul class="args">${c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''; })()}
-    ${objeciones(f)}
-    ${bloqueCDT(f)}
-    ${bloqueMercado(f)}
-    <div class="sec"><h3>Lo que debe advertir sobre ${esc(f.nombre)}</h3><ul class="args">${w.map(x=>`<li class="w">${x}</li>`).join('')}${paraQuienNo(f).map(x=>`<li class="w"><b>No es para:</b> ${esc(x.charAt(0).toLowerCase()+x.slice(1))}</li>`).join('')}</ul></div>
-    ${seguridad(f)}`}
-    <p class="legal">Datos al ${fecha(D.fecha)} (Superintendencia Financiera) y fichas técnicas de Aval Fiduciaria${D.fichas_corte?` con corte al ${fecha(D.fichas_corte)}`:''}. Las rentabilidades pasadas no garantizan rentabilidades futuras. Los fondos de inversión colectiva no son depósitos, no tienen el seguro de depósitos de Fogafín y la gestión del administrador es de medio y no de resultado.${cli?'':' Esta guía ayuda a conversar con el cliente; no reemplaza su perfilamiento formal ni el reglamento del fondo.'}</p>`;
-  grafica(f);
-  const mn = $('main'); mn.onscroll = () => { const st = $('stick'); if (st) st.classList.toggle('on', mn.scrollTop > 150); }; mn.onscroll();
-  document.querySelectorAll('#plz button').forEach(b => b.onclick = () => { S.plazo = +b.dataset.m; render(); });
+  $('main').innerHTML = stepper() + cuerpo;
+  if (vistaRec.paso!==S.paso || vistaRec.id!==S.id){ $('main').scrollTop = 0; vistaRec.paso = S.paso; vistaRec.id = S.id; }
+  if (S.paso==='fondo' && S.cap==='hist') grafica(f);
+  if (S.paso==='fondo' && S.cap==='inv') treemap(f);
+  const on = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.onclick = () => { fn(b); render(); });
+  on('#steps button', b => S.paso = b.dataset.p);
+  on('#nuevo', () => Object.assign(S, {paso:'perfil', t:0, h:0, enc:[0,0,0], monto:1000000, plazo:null, lista:'perfil', fr:'Todos', cap:'mejor', obj:0}));
+  on('[data-ir]', b => { S.paso = b.dataset.ir; if (S.paso==='fondos'){ S.cap = 'mejor'; } });
+  on('.perfs button', b => S.t = +b.dataset.t);
+  on('.opts[data-k] button', b => { S.enc[+b.parentNode.dataset.k] = +b.dataset.i; S.t = perfilEnc(S.enc); S.rapida = true; });
+  on('#qh button', b => S.h = +b.dataset.i);
+  on('#plz2 button, #plz button', b => S.plazo = +b.dataset.m);
+  on('.quick button', b => S.monto = +b.dataset.n);
+  on('.fr', b => { S.id = b.dataset.id; S.paso = 'fondo'; S.cap = 'mejor'; });
+  on('[data-l]', b => S.lista = b.dataset.l);
+  on('.lctl [data-r]', b => S.fr = b.dataset.r);
+  on('#caps button', b => S.cap = b.dataset.c);
+  on('#dimsel button', b => S.dim = b.dataset.d);
+  on('[data-o2]', b => S.obj = +b.dataset.o2);
+  if ($('orden')) $('orden').onchange = e => { S.orden = e.target.value; render(); };
+  const inp = $('monto');
+  if (inp){ inp.onchange = () => { const n = +inp.value.replace(/\D/g,''); if (n>0){ S.monto = n; render(); } };
+            inp.onkeydown = e => { if (e.key==='Enter') inp.onchange(); }; }
+  const fr = frases(f);
   document.querySelectorAll('.cp').forEach(b => b.onclick = async () => {
     try { await navigator.clipboard.writeText(fr[+b.dataset.i]); b.textContent = 'Copiado'; setTimeout(()=>b.textContent='Copiar', 1500); }
     catch(e){ b.textContent = 'Selecciónelo'; }
@@ -850,6 +1150,7 @@ function render(){
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m===S.modo));
   $('mode').style.visibility = S.v==='rec' ? 'visible' : 'hidden';
   if (render.v!==S.v){ $('main').scrollTop = 0; render.v = S.v; }
+  $('app').classList.toggle('full', S.v==='rec');
   if (S.v==='calc') vistaCalc(); else if (S.v==='cmp') vistaCmp(); else vistaRec();
   guardar();
 }
@@ -863,10 +1164,10 @@ function alDashboard(e){
   else location.href = './';
 }
 $('todash').onclick = alDashboard;
-addEventListener('message', e => { const m = e.data||{}; if (m.fondo && D.fondos.some(f=>f.id===m.fondo) && m.fondo!==S.id){ S.id = m.fondo; S.lista = 'todos'; render(); } });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.v==='rec' && $('g')) grafica(fondo()); }, 120); });
+addEventListener('message', e => { const m = e.data||{}; if (m.fondo && D.fondos.some(f=>f.id===m.fondo) && m.fondo!==S.id){ S.id = m.fondo; render(); } });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.v==='rec' && $('g')) grafica(fondo()); if (S.v==='rec' && $('tm')) treemap(fondo()); }, 120); });
 $('meta').textContent = `Rentabilidad al ${fecha(D.fecha)} · condiciones según fichas técnicas${D.fichas_corte?` al ${fecha(D.fichas_corte)}`:''}`;
-$('foot').textContent = 'Fuentes: Superintendencia Financiera (formato 523, datos.gov.co) y fichas técnicas de Aval Fiduciaria. Rentabilidades netas de comisiones, de la participación con más inversionistas. Rentabilidades pasadas no garantizan rentabilidades futuras. Material de apoyo para asesores; no es una recomendación de inversión.';
+$('foot').innerHTML = `<details><summary>Fuentes: Superfinanciera y fichas técnicas de Aval Fiduciaria. Rentabilidades pasadas no garantizan las futuras. <span>Ver avisos</span></summary>Rentabilidades netas de comisiones, de la participación con más inversionistas (Superintendencia Financiera, formato 523, datos.gov.co). Los fondos de inversión colectiva no son depósitos ni tienen seguro de Fogafín. Material de apoyo para asesores: no reemplaza el perfilamiento formal ni el reglamento del fondo.</details>`;
 render();
 </script>
 </body>

@@ -6,28 +6,28 @@
 <title>Fondos de inversión colectiva del Grupo Aval</title>
 <meta name="claude:search" content="Tablero de monitoreo de los fondos de inversión colectiva de Aval Fiduciaria en Colombia. Se elige un fondo y a la izquierda aparece su ficha con rentabilidad, riesgo y tamaño; a la derecha, la gráfica histórica de rentabilidad desde 2016 y un mapa de en qué invierte. Incluye una cinta con el movimiento de la semana de todos los fondos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#08172e; --navy2:#0f2445; --line-d:rgba(255,255,255,.13); --mute:#93a5c4; --soft:#cfd9ea;
+  --navy:#003C69; --navy2:#002F53; --line-d:rgba(255,255,255,.13); --mute:#b4c6dc; --soft:#cfd9ea;
   --ink:#121a26; --ink2:#4a5566; --ink3:#7a8596; --line:#e4e8ee;
   --up:#1f9d5c; --down:#d1453b; --upd:#5fd39a; --downd:#ff8a7a;
 }
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Manrope,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
 .app{display:grid;grid-template-columns:clamp(270px,31vw,440px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;height:100vh;min-height:560px}
 @media(max-width:900px){.side{padding:16px 18px}.fname{font-size:24px}.hero .v{font-size:52px}.hero .v small{font-size:22px}.main{padding:14px 16px 4px}.chead h2{font-size:19px}.top{padding:10px 16px}.li{padding:8px 0;font-size:13px}.li b{font-size:15px}.riskline{display:none}.seg{gap:10px}.seg button{font-size:12.5px}}
 @media(max-width:600px){.app{grid-template-columns:1fr;height:auto}.main{min-height:520px}}
 @media(max-height:620px){.app{height:auto}.main{min-height:440px}.top{flex-wrap:nowrap;overflow-x:auto}.brand small{display:none}}
 
-.top{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 30px;background:var(--navy);color:#fff;border-bottom:1px solid var(--line-d)}
+.top{grid-column:1/-1;display:flex;background:#002F53!important;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 30px;background:var(--navy);color:#fff;border-bottom:1px solid var(--line-d)}
 .brand{font-weight:800;font-size:17px;margin-right:auto;flex:1 1 380px}
 .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
 .filt{display:flex;gap:18px;flex-wrap:wrap}
-.filt button{font:600 13.5px Manrope,sans-serif;background:none;border:0;color:var(--mute);padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px;min-height:36px}
+.filt button{font:600 13.5px Montserrat,sans-serif;background:none;border:0;color:var(--mute);padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px;min-height:36px}
 .filt button .d{width:9px;height:9px;border-radius:50%}
 .filt button.on{color:#fff;border-bottom-color:#fff}
-select{font:700 15px Manrope,sans-serif;padding:10px 40px 10px 14px;border-radius:10px;border:1px solid var(--line-d);background:var(--navy2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23cfd8ea' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:#fff;appearance:none;min-width:290px;max-width:100%;cursor:pointer}
+select{font:700 15px Montserrat,sans-serif;padding:10px 40px 10px 14px;border-radius:10px;border:1px solid var(--line-d);background:var(--navy2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23cfd8ea' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:#fff;appearance:none;min-width:290px;max-width:100%;cursor:pointer}
 select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offset:2px}
 
 /* Ficha: texto editorial sobre fondo profundo, sin tarjetas */
@@ -59,7 +59,7 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
 .ct td.p small{display:block;font-weight:600;font-size:11px}
 .ct tr.hl td{cursor:default}
 .cap{font-size:12px;color:var(--mute);margin:8px 0 0}
-.cta{margin-top:22px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 15px Manrope,sans-serif;color:var(--navy);background:var(--rcs);border:0;border-radius:12px;padding:14px 16px;cursor:pointer;min-height:48px}
+.cta{margin-top:22px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 15px Montserrat,sans-serif;color:var(--navy);background:var(--rcs);border:0;border-radius:12px;padding:14px 16px;cursor:pointer;min-height:48px}
 .cta span{font-weight:600;font-size:12.5px;opacity:.8}
 .cta.on{background:#fff}
 
@@ -70,7 +70,7 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
 .chead p{margin:5px 0 0;color:var(--ink2);font-size:13.5px;max-width:60em}
 .ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .seg{display:flex;gap:16px}
-.seg button{font:700 13.5px Manrope,sans-serif;border:0;background:none;color:var(--ink3);padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;min-height:36px}
+.seg button{font:700 13.5px Montserrat,sans-serif;border:0;background:none;color:var(--ink3);padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;min-height:36px}
 .seg button.on{color:var(--ink);border-bottom-color:var(--ink)}
 .sep{width:1px;height:22px;background:var(--line)}
 #g{flex:1;min-height:380px;margin-top:6px}
@@ -95,10 +95,13 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
 .alert b{font-weight:800}
 .alert details{margin-top:4px}.alert summary{cursor:pointer;font-weight:700}
 .alert pre{white-space:pre-wrap;font-size:12px;background:rgba(255,255,255,.6);padding:8px 10px;border-radius:8px;margin:6px 0 0;max-height:160px;overflow:auto}
-.alert button{margin-left:auto;font:700 12.5px Manrope,sans-serif;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;padding:7px 10px;cursor:pointer;flex:none;min-height:34px}
+.alert button{margin-left:auto;font:700 12.5px Montserrat,sans-serif;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;padding:7px 10px;cursor:pointer;flex:none;min-height:34px}
 .ok{color:#5fd39a}
+.xl{display:flex;flex-direction:column;align-items:flex-start;gap:0;font:800 13.5px Montserrat,sans-serif;color:#fff;text-decoration:none;padding:6px 14px;border-radius:10px;background:#2C42D0;min-height:36px;justify-content:center;line-height:1.15}
+.xl small{font-weight:600;font-size:11px;color:#d6ebf8}
+.xl:hover{background:#2336b0}
 .vistas{display:flex;border:1px solid var(--line-d);border-radius:10px;overflow:hidden}
-.vistas button{background:none;border:0;color:var(--mute);font:700 13.5px Manrope,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
+.vistas button{background:none;border:0;color:var(--mute);font:700 13.5px Montserrat,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
 .vistas button.on{background:#fff;color:var(--navy);cursor:default}
 .vistas button:not(.on):hover{color:#fff}
 #guia{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#fff;z-index:50}
@@ -114,6 +117,7 @@ body.enguia #guia{display:block}
     <div class="brand">Fondos de inversión colectiva · Grupo Aval<small id="meta">Cargando datos…</small></div>
     <div class="filt" id="filt"></div>
     <nav class="vistas"><button class="on" disabled>Dashboard</button><button id="aguia">Guía del asesor</button></nav>
+    <a class="xl" href="fondos_aval_diario.xlsx" download title="Datos diarios de la Superintendencia Financiera (formato 523, datos.gov.co) para cada fondo, con su cambio frente al día anterior, y la composición de las fichas técnicas">Descargar Excel diario<small>Fuente: Superfinanciera</small></a>
     <select id="sel" aria-label="Fondo"></select>
   </div>
 
@@ -186,7 +190,7 @@ const pesos = v => '$'+Math.round(v).toLocaleString('es-CO');
 const fecha = s => new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
 const cls = v => v==null ? 'flat' : v>0.00005 ? 'up' : v<-0.00005 ? 'down' : 'flat';
 const arrow = v => v==null ? '' : v>0.00005 ? '▲' : v<-0.00005 ? '▼' : '■';
-const FONT = {family:'Manrope, "Segoe UI", Roboto, sans-serif', size:13, color:'#121a26'};
+const FONT = {family:'Montserrat, "Segoe UI", Roboto, sans-serif', size:13, color:'#121a26'};
 
 let filtro = 'Todos', modo = 'r12', rango = 0, actual = null, dim = 'Emisor';
 try { const s = localStorage.getItem('fic_fondo'); if (s) actual = s; } catch(e) {}
@@ -416,7 +420,7 @@ $('rango').querySelectorAll('button').forEach(b => b.onclick = () => { rango = +
 // Una sola página: el dashboard y la guía del asesor (en un marco a pantalla completa) se alternan
 function verGuia(si, push=true){
   const g = $('guia');
-  if (si && !g.src){ g.onload = () => { try { g.contentWindow.postMessage({fondo: actual}, '*'); } catch(e) {} }; g.src = 'asesores.html'; }
+  if (si && !g.src){ g.onload = () => { try { g.contentWindow.postMessage({fondo: actual}, '*'); } catch(e) {} }; g.src = 'asesores.html?v=' + encodeURIComponent(D.generado||D.fecha||''); }
   document.body.classList.toggle('enguia', si);
   if (si) { try { g.contentWindow?.postMessage({fondo: actual}, '*'); } catch(e) {} }
   if (push) history.replaceState(null, '', si ? '#guia' : location.pathname + location.search);
