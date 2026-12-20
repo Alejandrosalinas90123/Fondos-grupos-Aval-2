@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from fic import construir, datos, fichas, metricas
+from fic import asesores, construir, datos, fichas, mercado, metricas
 
 RAIZ = Path(__file__).parent
 DATA = RAIZ / "data"
@@ -120,6 +120,14 @@ def main() -> int:
             avisos = [f"No se pudieron leer las fichas técnicas de Aval Fiduciaria: {e}"]
         d = construir.datos_dashboard(tabla, rep, cierres, mensual, comp, comp_prev, fin)
         d["estado"] = _estado(True, d, avisos, None)
+        try:  # posición frente a otras fiduciarias (solo para la guía del asesor)
+            pos = mercado.posiciones(mercado.descargar(fin), fin)
+        except Exception as e:  # noqa: BLE001
+            print(f"Aviso: sin comparación con el mercado ({type(e).__name__}: {e})")
+            prev = json.loads(ultimo.read_text(encoding="utf-8")) if ultimo.exists() else {}
+            pos = prev.get("mercado") or {}
+        # también guarda en d las tasas de CDT y la comparación con el mercado, para reusarlas si algo falla
+        asesores.escribir_pagina(d, RAIZ / "site", mercado=pos)
         ultimo.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         construir.escribir_sitio(d, RAIZ / "site")
         tabla.drop(columns=["aval"]).to_csv(DATA / "resumen_fondos.csv", index=False)
@@ -147,6 +155,7 @@ def main() -> int:
             prev = d.get("estado") or {}
             d["estado"] = _estado(False, d, prev.get("avisos", []), msg)
             construir.escribir_sitio(d, RAIZ / "site")
+            asesores.escribir_pagina(d, RAIZ / "site", ref=d.get("ref"))
         return 0
 
 
