@@ -34,3 +34,7 @@ python actualizar.py --cache         # reutiliza las descargas de data/cache
 Para correrlo a mano en GitHub: pestaña **Actions → Actualizar dashboard → Run workflow**.
 
 *Rentabilidades pasadas no garantizan rentabilidades futuras. Información pública con fines informativos; no es una recomendación de inversión.*
+
+## Guía del asesor (`site/asesores.html`)
+
+Página complementaria para quienes venden los fondos: el asesor elige el perfil del cliente (plazo, tolerancia a caídas y monto) y ve los fondos que le sirven, con argumentos de venta, frases para el cliente y una explicación de cómo se calcula cada indicador. Usa los mismos datos del dashboard más `data/producto_fondos.csv`, que trae monto mínimo, pacto, preaviso, comisión, gastos, calificación y perfil de cada fondo copiados de las fichas técnicas (participación con más inversionistas). Ese archivo se revisa a mano cuando cambien las fichas.
