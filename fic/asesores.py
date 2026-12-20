@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import referencias
+
 PLANTILLA = Path(__file__).with_name("plantilla_asesores.html")
 PRODUCTO = Path(__file__).resolve().parent.parent / "data" / "producto_fondos.csv"
 SMMLV_APROX = 1_750_905  # para comparar montos expresados en salarios mínimos
@@ -87,15 +89,28 @@ def datos_asesores(dash: dict, producto: dict[str, dict] | None = None) -> dict:
             "renta": (f.get("comp") or {}).get("Tipo de renta", []),
             "p": {k: p.get(k) for k in ["participacion", "tipo_fic", "minimo", "minimo_cop", "preaviso", "pacto",
                                         "pacto_dias", "sancion", "admin", "gastos", "calificacion", "inicio",
-                                        "perfil_reglamento", "nivel_reglamento", "invierte_en", "para_quien"]} if p else None,
+                                        "perfil_reglamento", "nivel_reglamento", "invierte_en", "para_quien", "custodio"]} if p else None,
         })
     return {"fecha": dash["fecha"], "generado": dash.get("generado"), "riesgos": dash["riesgos"],
             "umbrales": dash["umbrales"], "estado": dash.get("estado"),
             "fichas_corte": (dash.get("estado") or {}).get("composicion_hasta"), "fondos": fondos}
 
 
-def escribir_pagina(dash: dict, destino: Path, nombre: str = "asesores.html") -> Path:
+def escribir_pagina(dash: dict, destino: Path, nombre: str = "asesores.html", ref: dict | None = None,
+                    mercado: dict | None = None) -> Path:
     datos = datos_asesores(dash)
+    mercado = mercado if mercado is not None else (dash.get("mercado") or {})
+    dash["mercado"] = mercado
+    for f in datos["fondos"]:
+        f["mercado"] = mercado.get(f["id"])
+    if ref is None:
+        try:
+            ref = referencias.tasas()
+        except Exception as e:  # noqa: BLE001 — la guía se publica aunque falle la fuente de CDT
+            print(f"Aviso: sin tasas de CDT ({type(e).__name__}: {e})")
+            ref = (dash.get("ref") or None)
+    datos["ref"] = ref
+    dash["ref"] = ref
     html = PLANTILLA.read_text(encoding="utf-8").replace(
         "/*__DATOS__*/null", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
     destino.mkdir(parents=True, exist_ok=True)
