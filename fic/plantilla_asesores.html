@@ -122,6 +122,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .mode{display:flex;border:1px solid var(--line-d);border-radius:10px;overflow:hidden}
 .mode button{background:none;border:0;color:var(--mute);font:700 13px Manrope,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
 .mode button.on{background:#fff;color:var(--navy)}
+.vistas button[disabled]{cursor:default}
+.vistas button:not(.on):hover{color:#fff}
 .sim{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
 .simh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
 .simh h2{margin:0;font-size:19px;font-weight:800}
@@ -205,12 +207,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 <div class="app">
   <div class="top">
     <div class="brand">Guía del asesor · Fondos del Grupo Aval<small id="meta"></small></div>
+    <nav class="mode vistas"><button id="todash">Dashboard</button><button class="on" disabled>Guía del asesor</button></nav>
     <div class="mode" id="mode" title="El modo cliente oculta las notas internas para mostrarle la pantalla al cliente"><button data-m="asesor">Asesor</button><button data-m="cliente">Cliente</button></div>
     <nav class="tabs" id="tabs">
       <button data-v="rec" class="on">Recomendar a un cliente</button>
       <button data-v="cmp">Comparar fondos</button>
       <button data-v="calc">Cómo se calcula</button>
-      <a href="https://alejandrosalinas90123.github.io/Fondos-grupos-Aval-2/" target="_blank" rel="noopener" id="todash">Dashboard ↗</a>
     </nav>
   </div>
   <aside class="side" id="side"></aside>
@@ -641,7 +643,7 @@ function pitch(f){
       ${cli ? `<ul class="args big">${a.map(x=>`<li>${x}</li>`).join('')}</ul>` : `<div class="cols">
         <div><h3>Argumentos de venta</h3><ul class="args">${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>
         <div><h3>Cómo decírselo al cliente</h3><ol class="say">${fr.map((x,i)=>`<li><q>${esc(x)}</q><button class="cp" data-i="${i}">Copiar</button></li>`).join('')}</ol>
-          <a class="dash" href="https://alejandrosalinas90123.github.io/Fondos-grupos-Aval-2/" target="_blank" rel="noopener" id="vdash">Mostrarle el fondo en el dashboard →</a></div></div>`}
+          <a class="dash" href="#" id="vdash">Mostrarle el fondo en el dashboard →</a></div></div>`}
     </div>
     ${simulador(f)}
     <div class="ch"><h2>Lo que ha ganado ${esc(f.nombre)} en cada periodo de 12 meses</h2>
@@ -663,7 +665,7 @@ function pitch(f){
     try { await navigator.clipboard.writeText(fr[+b.dataset.i]); b.textContent = 'Copiado'; setTimeout(()=>b.textContent='Copiar', 1500); }
     catch(e){ b.textContent = 'Selecciónelo'; }
   });
-  if ($('vdash')) $('vdash').onclick = () => guardar();
+  if ($('vdash')) $('vdash').onclick = alDashboard;
 }
 
 /* ---------- Comparar ---------- */
@@ -853,7 +855,15 @@ function render(){
 }
 document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { S.modo = b.dataset.m; render(); });
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { S.v = b.dataset.v; render(); });
-$('todash').onclick = () => guardar();
+const enMarco = window.parent !== window;
+function alDashboard(e){
+  if (e) e.preventDefault();
+  guardar();
+  if (enMarco) parent.postMessage({ver:'dashboard', fondo:S.id}, '*');
+  else location.href = './';
+}
+$('todash').onclick = alDashboard;
+addEventListener('message', e => { const m = e.data||{}; if (m.fondo && D.fondos.some(f=>f.id===m.fondo) && m.fondo!==S.id){ S.id = m.fondo; S.lista = 'todos'; render(); } });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.v==='rec' && $('g')) grafica(fondo()); }, 120); });
 $('meta').textContent = `Rentabilidad al ${fecha(D.fecha)} · condiciones según fichas técnicas${D.fichas_corte?` al ${fecha(D.fichas_corte)}`:''}`;
 $('foot').textContent = 'Fuentes: Superintendencia Financiera (formato 523, datos.gov.co) y fichas técnicas de Aval Fiduciaria. Rentabilidades netas de comisiones, de la participación con más inversionistas. Rentabilidades pasadas no garantizan rentabilidades futuras. Material de apoyo para asesores; no es una recomendación de inversión.';
