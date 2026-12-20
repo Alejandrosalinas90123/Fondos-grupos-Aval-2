@@ -420,7 +420,7 @@ $('rango').querySelectorAll('button').forEach(b => b.onclick = () => { rango = +
 // Una sola página: el dashboard y la guía del asesor (en un marco a pantalla completa) se alternan
 function verGuia(si, push=true){
   const g = $('guia');
-  if (si && !g.src){ g.onload = () => { try { g.contentWindow.postMessage({fondo: actual}, '*'); } catch(e) {} }; g.src = 'asesores.html'; }
+  if (si && !g.src){ g.onload = () => { try { g.contentWindow.postMessage({fondo: actual}, '*'); } catch(e) {} }; g.src = 'asesores.html?v=' + encodeURIComponent(D.generado||D.fecha||''); }
   document.body.classList.toggle('enguia', si);
   if (si) { try { g.contentWindow?.postMessage({fondo: actual}, '*'); } catch(e) {} }
   if (push) history.replaceState(null, '', si ? '#guia' : location.pathname + location.search);

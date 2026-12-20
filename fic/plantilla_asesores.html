@@ -231,7 +231,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7fb8
 .perfs span{font-size:16px;color:var(--ink)}.perfs small{font-size:13.5px;color:var(--ink3)}
 .perfs .dot{width:14px;height:14px;border-radius:50%;border:3px solid var(--c)}
 .perfs button.on .dot{background:var(--c)}
-.nos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;margin-top:22px}
+.nos{margin-top:22px;max-width:720px}
 .links{list-style:none;margin:0;padding:0}
 .links li{padding:8px 0;border-bottom:1px solid var(--line)}
 .links a{font-weight:800;color:var(--aval);text-decoration:none;font-size:15px}
@@ -809,14 +809,12 @@ function pPerfil(){
   ];
   return `<div class="scr">
     <h1>¿Qué perfil de riesgo tiene el cliente?</h1>
-    <p class="intro">Use el perfil que quedó en su vinculación con Aval Fiduciaria. Es el que manda para recomendar.</p>
+    <p class="intro">Use el perfil que definió el cliente con Aval Fiduciaria. Si todavía no lo tiene, envíelo primero a definirlo con el banco.</p>
     <div class="perfs">${PERF.map(([t,a,b],i)=>`<button data-t="${i}" class="${S.t===i?'on':''}" style="--c:${COL[t]}"><span class="dot"></span><strong>${t}</strong><span>${a}</span><small>${b}</small></button>`).join('')}</div>
     <div class="nos">
-      <div><h4>¿El cliente no conoce su perfil?</h4>
+      <div><h4>¿El cliente no conoce su perfil? Defínalo con Aval Fiduciaria</h4>
         <ul class="links">${ENLACES_PERFIL.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a><span>${d}</span></li>`).join('')}</ul></div>
-      <details class="rapida"${S.rapida?' open':''}><summary>Orientación rápida en 3 preguntas <small>no reemplaza el perfil oficial</small></summary>
-        ${ENC.map(([q,ops],k)=>`<div class="q qs"><h3>${esc(q)}</h3><div class="opts" data-k="${k}">${ops.map((o,i)=>`<button data-i="${i}" class="${S.enc[k]===i?'on':''}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
-        <p class="note">Sugiere: <b>${T[perfilEnc(S.enc)].t}</b>.</p></details>
+
     </div>
     ${nav(null, 'objetivo', 'Siguiente: monto y objetivo')}</div>`;
 }
