@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from fic import asesores, construir, datos, fichas, mercado, metricas
+from fic import excel, asesores, construir, datos, fichas, mercado, metricas
 
 RAIZ = Path(__file__).parent
 DATA = RAIZ / "data"
@@ -128,6 +128,10 @@ def main() -> int:
             pos = prev.get("mercado") or {}
         # también guarda en d las tasas de CDT y la comparación con el mercado, para reusarlas si algo falla
         asesores.escribir_pagina(d, RAIZ / "site", mercado=pos)
+        try:  # Excel diario descargable desde el dashboard
+            excel.escribir(excel.descargar_diario(fin), d, RAIZ / "site")
+        except Exception as e:  # noqa: BLE001
+            print(f"Aviso: no se generó el Excel diario ({type(e).__name__}: {e})")
         ultimo.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         construir.escribir_sitio(d, RAIZ / "site")
         tabla.drop(columns=["aval"]).to_csv(DATA / "resumen_fondos.csv", index=False)

@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#08172e; --navy2:#0f2445; --line-d:rgba(255,255,255,.13); --mute:#93a5c4; --soft:#cfd9ea;
+  --navy:#081F3A; --navy2:#0d2a4d; --line-d:rgba(255,255,255,.13); --mute:#93a5c4; --soft:#cfd9ea;
   --ink:#121a26; --ink2:#4a5566; --ink3:#7a8596; --line:#e4e8ee;
   --up:#1f9d5c; --down:#d1453b; --upd:#5fd39a; --downd:#ff8a7a;
 }
@@ -20,7 +20,7 @@ html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Manrope,"Sego
 @media(max-width:600px){.app{grid-template-columns:1fr;height:auto}.main{min-height:520px}}
 @media(max-height:620px){.app{height:auto}.main{min-height:440px}.top{flex-wrap:nowrap;overflow-x:auto}.brand small{display:none}}
 
-.top{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 30px;background:var(--navy);color:#fff;border-bottom:1px solid var(--line-d)}
+.top{grid-column:1/-1;border-top:4px solid #E60E29;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 30px;background:var(--navy);color:#fff;border-bottom:1px solid var(--line-d)}
 .brand{font-weight:800;font-size:17px;margin-right:auto;flex:1 1 380px}
 .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
 .filt{display:flex;gap:18px;flex-wrap:wrap}
@@ -97,6 +97,9 @@ select:focus-visible,button:focus-visible{outline:2px solid #7fb8ff;outline-offs
 .alert pre{white-space:pre-wrap;font-size:12px;background:rgba(255,255,255,.6);padding:8px 10px;border-radius:8px;margin:6px 0 0;max-height:160px;overflow:auto}
 .alert button{margin-left:auto;font:700 12.5px Manrope,sans-serif;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;padding:7px 10px;cursor:pointer;flex:none;min-height:34px}
 .ok{color:#5fd39a}
+.xl{display:flex;flex-direction:column;align-items:flex-start;gap:0;font:800 13.5px Manrope,sans-serif;color:#fff;text-decoration:none;padding:6px 14px;border-radius:10px;background:#0075BC;min-height:36px;justify-content:center;line-height:1.15}
+.xl small{font-weight:600;font-size:11px;color:#d6ebf8}
+.xl:hover{background:#0a86d4}
 .vistas{display:flex;border:1px solid var(--line-d);border-radius:10px;overflow:hidden}
 .vistas button{background:none;border:0;color:var(--mute);font:700 13.5px Manrope,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
 .vistas button.on{background:#fff;color:var(--navy);cursor:default}
@@ -114,6 +117,7 @@ body.enguia #guia{display:block}
     <div class="brand">Fondos de inversión colectiva · Grupo Aval<small id="meta">Cargando datos…</small></div>
     <div class="filt" id="filt"></div>
     <nav class="vistas"><button class="on" disabled>Dashboard</button><button id="aguia">Guía del asesor</button></nav>
+    <a class="xl" href="fondos_aval_diario.xlsx" download title="Datos diarios de la Superintendencia Financiera (formato 523, datos.gov.co) para cada fondo, con su cambio frente al día anterior, y la composición de las fichas técnicas">Descargar Excel diario<small>Fuente: Superfinanciera</small></a>
     <select id="sel" aria-label="Fondo"></select>
   </div>
 

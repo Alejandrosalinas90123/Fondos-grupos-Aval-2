@@ -2,8 +2,8 @@ name: Actualizar dashboard
 
 on:
   schedule:
-    # Todos los lunes a las 7:00 a. m. de Colombia (12:00 UTC)
-    - cron: "0 12 * * 1"
+    # Todos los días a las 7:00 a. m. de Colombia (12:00 UTC)
+    - cron: "0 12 * * *"
   workflow_dispatch:
   push:
     branches: [main]
