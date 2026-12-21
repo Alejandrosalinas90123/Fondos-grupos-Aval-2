@@ -475,20 +475,6 @@ codigo_negocio,page,url,corte,dimension,categoria,peso
 130402,metaplaneada,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/meta_planeada_130402_official.pdf,2026-10-31,Emisor,Banco Santander de Negocios Colombia S A,0.0461
 130402,metaplaneada,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/meta_planeada_130402_official.pdf,2026-10-31,Emisor,Direccion Del Tesoro Nacional,0.043899999999999995
 130402,metaplaneada,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/meta_planeada_130402_official.pdf,2026-10-31,Emisor,Banco Finandina,0.0364
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Calificación,No requiere Calificación,0.8478100000000001
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Tipo de renta,IPC,0.8478100000000001
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Calificación,BRC 1+,0.11618
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Tipo de renta,Caja,0.11618
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Calificación,F1+,0.03601
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Tipo de renta,IBR,0.03601
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Sector económico,Real,0.84782
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,País emisor,Colombia,1.0
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Sector económico,Financiero,0.15218
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Moneda,Peso Colombiano,1.0
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Activo,Inversiones,0.88383
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Activo,Caja Total,0.11617000000000001
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Emisor,Calima Desarrollos Inmobiliarios S A,0.8478
-129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Emisor,Banco Bilbao Vizcaya Argentaria Colombia S.A.,0.036000000000000004
 128953,occirenta,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occirenta_128953_official.pdf,2026-10-31,Calificación,AAA,0.31573
 128953,occirenta,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occirenta_128953_official.pdf,2026-10-31,Tipo de renta,Tasa Fija Nacional,0.37744
 128953,occirenta,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occirenta_128953_official.pdf,2026-10-31,Calificación,F1+,0.27402
@@ -670,3 +656,17 @@ codigo_negocio,page,url,corte,dimension,categoria,peso
 129120,sumar,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/abierto_sumar_129120_official.pdf,2026-10-31,Emisor,Itau,0.032799999999999996
 129120,sumar,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/abierto_sumar_129120_official.pdf,2026-10-31,Emisor,Banco de La Republica,0.022799999999999997
 129120,sumar,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/abierto_sumar_129120_official.pdf,2026-10-31,Emisor,Financiera de Desarrollo Nacional S.A,0.0227
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Calificación,No requiere Calificación,0.8478100000000001
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Tipo de renta,IPC,0.8478100000000001
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Calificación,BRC 1+,0.11618
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Tipo de renta,Caja,0.11618
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Calificación,F1+,0.03601
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Tipo de renta,IBR,0.03601
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Sector económico,Real,0.84782
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,País emisor,Colombia,1.0
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Sector económico,Financiero,0.15218
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Moneda,Peso Colombiano,1.0
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Activo,Inversiones,0.88383
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Activo,Caja Total,0.11617000000000001
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Emisor,Calima Desarrollos Inmobiliarios S A,0.8478
+129659,occidecol,https://www.avalfiduciaria.com/repositorio/Avalfiduciaria/fichas-tecnicas/noviembre2026/occidecol_129659_official.pdf,2026-10-31,Emisor,Banco Bilbao Vizcaya Argentaria Colombia S.A.,0.036000000000000004
